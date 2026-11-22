@@ -72,7 +72,6 @@
         .stat-card:hover { transform: translateY(-3px); box-shadow: 0 15px 35px -10px rgba(251,191,36,0.4); }
         .badge-pulse { animation: pulse 2s ease-in-out infinite; }
         @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
-        /* Print styles */
         @media print {
             header, footer, .no-print, #quickNav, #mainNav, #announcementBar, #backToTop, #whatsappBtn { display:none !important; }
             body { background: white !important; color: black !important; }
@@ -80,11 +79,9 @@
         }
         .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
         .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(251,191,36,0.4); border-radius: 3px; }
-        .id-card { background: linear-gradient(135deg,#064e3b,#022c22); color:white; border:2px solid #fbbf24; }
         .pulse-dot { animation: pulseDot 1.5s ease-in-out infinite; }
         @keyframes pulseDot { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.3);opacity:0.6;} }
 
-        /* ========== Facebook-style loading bar ========== */
         #nprogress-bar {
             position: fixed; top: 0; left: 0; height: 3px; width: 0; opacity: 0;
             background: linear-gradient(90deg, #fbbf24, #f59e0b, #fde047, #fbbf24);
@@ -93,7 +90,6 @@
             transition: width 0.3s ease, opacity 0.3s ease;
             pointer-events: none;
         }
-        /* ========== Back-to-top ========== */
         #backToTop {
             position: fixed; bottom: 90px; right: 20px;
             width: 48px; height: 48px; border-radius: 50%;
@@ -105,7 +101,6 @@
             transition: opacity .3s, transform .3s;
         }
         #backToTop.show { opacity: 1; transform: translateY(0); }
-        /* ========== WhatsApp float ========== */
         #whatsappBtn {
             position: fixed; bottom: 25px; right: 20px;
             width: 54px; height: 54px; border-radius: 50%;
@@ -121,7 +116,6 @@
             0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
             50% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
         }
-        /* ========== Skeleton loader ========== */
         .skeleton {
             background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
             background-size: 200% 100%;
@@ -135,14 +129,13 @@
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between">
 
-<!-- Facebook-style top loading bar -->
 <div id="nprogress-bar"></div>
 
 <!-- HEADER -->
 <header class="bg-emerald-950/90 backdrop-blur-md text-white shadow-2xl sticky top-0 z-50 border-b border-gold-500/40 no-print">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('publicView')">
-            <img src="1000053910.jpg" alt="An-Noor Logo" class="w-11 h-11 rounded-full border-2 border-gold-400 object-cover shadow-lg shadow-gold-500/20" onerror="this.src='https://via.placeholder.com/40'">
+            <img src="1000053910.jpg" alt="An-Noor Logo" class="w-11 h-11 rounded-full border-2 border-gold-400 object-cover shadow-lg shadow-gold-500/20" onerror="this.src='https://images.unsplash.com/photo-1519817650390-64a93db51149?w=120'">
             <div>
                 <h1 class="font-bold text-base md:text-lg leading-tight text-amber-300 drop-shadow">আন-নূর ইন্টারন্যাশনাল মাদ্রাসা</h1>
                 <p class="text-[11px] text-emerald-200 hidden sm:block">৭ নং উপশহর, সদর, দিনাজপুর | হটলাইন: ০১৭৯৭১১১৫৪২</p>
@@ -232,6 +225,12 @@
         </div>
     </div>
 
+    <!-- Public Students Showcase (Only students marked public by Admin) -->
+    <div id="publicStudentsSection" class="hidden glass-card p-5 rounded-2xl space-y-3 border border-gold-500/30">
+        <h3 class="text-sm font-bold text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-users text-gold-400"></i> পাবলিক শিক্ষার্থী প্রোফাইল</h3>
+        <div id="publicStudentsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs"></div>
+    </div>
+
     <!-- Namaz Times + Hadith -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="glass-card p-5 rounded-2xl space-y-2 border border-gold-500/30">
@@ -239,11 +238,11 @@
                 <i class="fa-solid fa-mosque text-gold-400"></i><h3>আজকের নামাজের সময়সূচি</h3>
             </div>
             <div class="grid grid-cols-5 gap-1 text-center text-[11px] pt-1">
-                <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">ফজর</p><p class="text-gold-300 font-bold mt-1" id="namazFajr">৫:৩০</p></div>
-                <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">জোহর</p><p class="text-gold-300 font-bold mt-1" id="namazDhuhr">১:৩০</p></div>
-                <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">আসর</p><p class="text-gold-300 font-bold mt-1" id="namazAsr">৪:৩০</p></div>
+                <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">ফজর</p><p class="text-gold-300 font-bold mt-1" id="namazFajr">৫:০০</p></div>
+                <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">জোহর</p><p class="text-gold-300 font-bold mt-1" id="namazDhuhr">১:০০</p></div>
+                <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">আসর</p><p class="text-gold-300 font-bold mt-1" id="namazAsr">৪:০০</p></div>
                 <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">মাগরিব</p><p class="text-gold-300 font-bold mt-1" id="namazMaghrib">৬:১০</p></div>
-                <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">ইশা</p><p class="text-gold-300 font-bold mt-1" id="namazIsha">৭:৩০</p></div>
+                <div class="bg-emerald-950/60 rounded-lg p-2"><p class="text-slate-300">ইশা</p><p class="text-gold-300 font-bold mt-1" id="namazIsha">৭:২০</p></div>
             </div>
         </div>
         <div class="glass-card p-5 rounded-2xl space-y-2 border border-gold-500/30">
@@ -283,7 +282,7 @@
         </div>
     </div>
 
-    <!-- Gallery (Islamic) -->
+    <!-- Gallery -->
     <div class="glass-card p-5 rounded-2xl space-y-3 border border-emerald-700/50">
         <h3 class="text-sm font-bold text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-images text-gold-400"></i> মাদ্রাসা ফটো ও ভিডিও গ্যালারি</h3>
         <div id="galleryContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -426,11 +425,12 @@
     <div class="bg-gradient-to-r from-emerald-900 to-emerald-800 text-white p-5 md:p-6 rounded-3xl shadow-xl relative overflow-hidden border border-gold-500/30">
         <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 relative z-10">
             <img id="gStudentPhoto" src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=500" alt="Student" class="w-20 h-20 rounded-2xl border-2 border-gold-400 object-cover shadow-md flex-shrink-0">
-            <div class="flex-1">
+            <div class="flex-1 space-y-0.5">
                 <h3 id="gStudentName" class="text-lg md:text-xl font-bold text-amber-300">শিক্ষার্থীর নাম</h3>
-                <p id="gStudentDetails" class="text-xs text-emerald-200 mt-1">শ্রেণি: ১ম | রোল: ০১</p>
-                <p class="text-[11px] text-slate-300 mt-0.5">আইডি: <span id="gDisplayId" class="font-mono bg-emerald-950 px-2 py-0.5 rounded text-gold-400">Nur1</span></p>
-                <p class="text-[11px] text-emerald-200 mt-1"><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>ঠিকানা: <span id="gAddress">লোড হচ্ছে...</span></p>
+                <p id="gStudentDetails" class="text-xs text-emerald-200">শ্রেণি: ১ম | রোল: ০১</p>
+                <p class="text-[11px] text-slate-300">আইডি: <span id="gDisplayId" class="font-mono bg-emerald-950 px-2 py-0.5 rounded text-gold-400">Nur1</span></p>
+                <p id="gGuardianParents" class="text-[11px] text-emerald-100">পিতা: — | মাতা: — | রক্ত: —</p>
+                <p class="text-[11px] text-emerald-200"><i class="fa-solid fa-location-dot text-gold-400 mr-1"></i>ঠিকানা: <span id="gAddress">লোড হচ্ছে...</span></p>
             </div>
             <button onclick="printIdCard()" class="no-print text-xs bg-gold-500 hover:bg-gold-400 text-emerald-950 font-bold px-3 py-1.5 rounded-xl shadow"><i class="fa-solid fa-id-card mr-1"></i> ID কার্ড</button>
         </div>
@@ -560,32 +560,52 @@
         <div class="glass-card p-5 rounded-2xl space-y-3"><h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-clock-rotate-left text-gold-400 mr-1"></i> সাম্প্রতিক বকেয়া তালিকা</h4><div id="adminDueList" class="space-y-1 text-xs"><p class="text-slate-400 text-center py-2">লোড হচ্ছে...</p></div></div>
     </div>
 
-    <!-- Students -->
+    <!-- Students (Admin Only Full Serial List + Add + Public/Hide + Delete) -->
     <div id="aTab_students" class="hidden space-y-4 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-4">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-user-plus text-gold-400"></i> নতুন ছাত্র যোগ করুন</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div><label class="block font-semibold text-slate-200 mb-1">ইউজার আইডি (Nur21):</label><input type="text" id="addStudentId" placeholder="Nur21" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">নাম:</label><input type="text" id="addStudentName" placeholder="মুহাম্মদ আব্দুল্লাহ" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">শ্রেণি ও রোল:</label><input type="text" id="addStudentClass" placeholder="শ্রেণি: ১ম | রোল: ০৫" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">ঠিকানা:</label><input type="text" id="addStudentAddress" placeholder="নিউটাউন, দিনাজপুর" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">অভিভাবক মোবাইল:</label><input type="text" id="addStudentPhone" placeholder="০১৭..." class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">ইউজার আইডি (যেমন: Nur21):</label><input type="text" id="addStudentId" placeholder="Nur21" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">নাম (ইংরেজি / বাংলা):</label><input type="text" id="addStudentName" placeholder="Md. Abdullah / মুহাম্মদ আব্দুল্লাহ" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">পিতার নাম (ইংরেজি / বাংলা):</label><input type="text" id="addStudentFatherName" placeholder="Md. Karim Uddin" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">মাতার নাম (ইংরেজি / বাংলা):</label><input type="text" id="addStudentMotherName" placeholder="Mst. Amena Begum" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">রক্তের গ্রুপ (ঐচ্ছিক):</label>
+                    <select id="addStudentBloodGroup" class="w-full p-2.5 bg-emerald-950 border border-emerald-700 rounded-xl text-white">
+                        <option value="">ঐচ্ছিক (নেই / জানা নেই)</option>
+                        <option value="A+">A+</option><option value="A-">A-</option>
+                        <option value="B+">B+</option><option value="B-">B-</option>
+                        <option value="O+">O+</option><option value="O-">O-</option>
+                        <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                    </select>
+                </div>
+                <div><label class="block font-semibold text-slate-200 mb-1">শ্রেণি:</label><input type="text" id="addStudentClass" placeholder="Class 1 / ১ম শ্রেণি" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">রোল নম্বর:</label><input type="text" id="addStudentRoll" placeholder="01 / ০১" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">ঠিকানা (ইংরেজি / বাংলা):</label><input type="text" id="addStudentAddress" placeholder="7 No Upshohor, Sadar, Dinajpur" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">অভিভাবক মোবাইল:</label><input type="text" id="addStudentPhone" placeholder="017..." class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
                 <div><label class="block font-semibold text-slate-200 mb-1">ছবি URL:</label><input type="text" id="addStudentPhotoUrl" placeholder="https://..." class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+            </div>
+            <div class="flex items-center gap-2 text-xs pt-1">
+                <input type="checkbox" id="addStudentIsPublic" class="accent-gold-500 w-4 h-4">
+                <label for="addStudentIsPublic" class="text-slate-200 font-semibold cursor-pointer">পাবলিক প্রোফাইলে দৃশ্যমান রাখুন (চেক না করলে হাইড থাকবে)</label>
             </div>
             <button onclick="addNewStudent()" class="w-full bg-gradient-to-r from-gold-400 to-amber-500 text-emerald-950 font-bold py-2.5 rounded-xl shadow transition text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-plus-circle"></i> নতুন ছাত্র সেভ করুন</button>
         </div>
+
+        <!-- Serial Master Student Roster (Admin Only) -->
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-center gap-2 border-b border-emerald-700/50 pb-2">
-                <h4 class="font-bold text-sm text-amber-300"><i class="fa-solid fa-list text-gold-400 mr-1"></i> ছাত্র তালিকা (<span id="studentCountBadge">০</span>)</h4>
+                <h4 class="font-bold text-sm text-amber-300"><i class="fa-solid fa-list-ol text-gold-400 mr-1"></i> সমস্ত শিক্ষার্থী সিরিয়াল তালিকা (<span id="studentCountBadge">০</span>)</h4>
                 <div class="flex gap-2 w-full sm:w-auto">
-                    <input type="search" id="studentSearchInput" oninput="filterStudents()" placeholder="🔍 নাম/আইডি খুঁজুন" class="flex-grow sm:w-52 text-xs p-1.5 rounded-lg bg-emerald-950/80 border border-emerald-700 text-white">
+                    <input type="search" id="studentSearchInput" oninput="filterStudents()" placeholder="🔍 সিরিয়াল, নাম, আইডি, পিতা..." class="flex-grow sm:w-56 text-xs p-1.5 rounded-lg bg-emerald-950/80 border border-emerald-700 text-white">
                     <button onclick="exportStudentsCSV()" class="text-[11px] bg-emerald-600 hover:bg-emerald-500 px-3 py-1 rounded-lg font-bold whitespace-nowrap"><i class="fa-solid fa-download mr-1"></i>CSV</button>
                 </div>
             </div>
-            <div id="adminStudentList" class="space-y-2 max-h-96 overflow-y-auto text-xs scrollbar-thin"><p class="text-slate-400 text-center py-2">লোড হচ্ছে...</p></div>
+            <div id="adminStudentList" class="space-y-2.5 max-h-[32rem] overflow-y-auto text-xs scrollbar-thin"><p class="text-slate-400 text-center py-2">লোড হচ্ছে...</p></div>
         </div>
+
+        <!-- Quick Profile Update -->
         <div class="glass-card p-5 rounded-2xl space-y-4">
-            <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-user-pen text-gold-400"></i> শিক্ষার্থী প্রোফাইল আপডেট</h4>
+            <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-user-pen text-gold-400"></i> শিক্ষার্থী প্রোফাইল দ্রুত আপডেট</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div><label class="block font-semibold text-slate-200 mb-1">শিক্ষার্থী:</label><select id="targetStudentId" class="w-full p-2.5 bg-emerald-950 border border-emerald-700 rounded-xl text-white"></select></div>
                 <div><label class="block font-semibold text-slate-200 mb-1">নাম:</label><input type="text" id="setStudentNameInput" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
@@ -744,7 +764,7 @@
         </div>
     </div>
 
-    <!-- Settings (NEW) -->
+    <!-- Settings -->
     <div id="aTab_settings" class="hidden space-y-4 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-book-quran text-gold-400 mr-1"></i> হাদিস সম্পাদনা</h4>
@@ -804,7 +824,6 @@
     </div>
 </footer>
 
-<!-- Floating action buttons -->
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="উপরে যান">
     <i class="fa-solid fa-arrow-up"></i>
 </button>
@@ -813,9 +832,7 @@
     <i class="fa-brands fa-whatsapp"></i>
 </a>
 
-<!-- ==================== JAVASCRIPT ==================== -->
 <script>
-    // ==================== Firebase Init ====================
     const firebaseConfig = {
         apiKey: "AIzaSyDlX9EiOIisDR_n22nY47kZBWUvcvYEd3E",
         authDomain: "misbah-feed0.firebaseapp.com",
@@ -832,7 +849,6 @@
 
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
 
-    // ==================== State ====================
     let currentUserRole = null;
     let currentUserId = null;
     let adminCalendarData = {};
@@ -841,7 +857,6 @@
     let guardianProgressChartInstance = null, adminFeeChartInstance = null, adminClassChartInstance = null;
     let isLightTheme = false;
 
-    // ==================== Loading Bar ====================
     let __loadingTicker = null;
     function startLoading() {
         const bar = document.getElementById('nprogress-bar');
@@ -867,7 +882,6 @@
         }, 200);
     }
 
-    // ==================== Toast & Helpers ====================
     function showToast(msg, type='success') {
         Toastify({
             text: msg,
@@ -884,7 +898,6 @@
         confirmButtonText:'হ্যাঁ', cancelButtonText:'বাতিল'
     }).then(r => r.isConfirmed);
 
-    // ==================== Debounce ====================
     function debounce(fn, delay = 250) {
         let t;
         return function (...args) {
@@ -893,7 +906,6 @@
         };
     }
 
-    // ==================== Theme ====================
     function toggleTheme() {
         isLightTheme = !isLightTheme;
         document.body.classList.toggle('light-theme', isLightTheme);
@@ -909,7 +921,6 @@
         }
     })();
 
-    // ==================== Live Clock ====================
     function startLiveClock() {
         const bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
         const toBn = s => String(s).split('').map(c=>bnNums[c]||c).join('');
@@ -925,11 +936,10 @@
         }, 1000);
     }
 
-    // ==================== Filter (debounced wrappers) ====================
     const __filterStudentsDebounced = debounce(() => {
         const q = (document.getElementById('studentSearchInput')?.value || '').toLowerCase();
         document.querySelectorAll('.student-item').forEach(item => {
-            item.style.display = (item.getAttribute('data-keywords') || '').includes(q) ? 'flex' : 'none';
+            item.style.display = (item.getAttribute('data-keywords') || '').includes(q) ? 'block' : 'none';
         });
     }, 180);
     function filterStudents() { __filterStudentsDebounced(); }
@@ -942,7 +952,6 @@
     }, 180);
     function filterPosts() { __filterPostsDebounced(); }
 
-    // ==================== Init ====================
     window.onload = function() {
         startLoading();
         startLiveClock();
@@ -956,7 +965,6 @@
         loadFaqs();
         setupNamazTimes();
 
-        // Set current month/year in calendar selectors
         const mEl = document.getElementById('calendarMonthSelect');
         const yEl = document.getElementById('calendarYearSelect');
         if (mEl) mEl.value = String(new Date().getMonth());
@@ -973,7 +981,6 @@
         }
         setTimeout(() => renderDynamicCalendar(), 400);
 
-        // Close notifications on outside click
         document.addEventListener('click', (e) => {
             const notif = document.getElementById('notifDropdown');
             const bell = document.querySelector('button[onclick="toggleNotifications()"]');
@@ -982,7 +989,6 @@
             }
         });
 
-        // Keyboard shortcuts
         document.addEventListener('keydown', (e) => {
             if (e.altKey && e.key.toLowerCase() === 'l') { e.preventDefault(); showSection('loginSection'); }
             if (e.altKey && e.key.toLowerCase() === 'h') { e.preventDefault(); showSection('publicView'); }
@@ -992,7 +998,6 @@
             }
         });
 
-        // Scroll for back-to-top
         window.addEventListener('scroll', () => {
             const btn = document.getElementById('backToTop');
             if (!btn) return;
@@ -1019,7 +1024,6 @@
         setTimeout(finishLoading, 1500);
     };
 
-    // ==================== Global Settings ====================
     function listenGlobalSettings() {
         database.ref('settings/notice').on('value', (snap) => {
             const v = snap.val(); if (v) {
@@ -1045,7 +1049,6 @@
         });
     }
 
-    // ==================== Namaz Times ====================
     function setupNamazTimes() {
         const tl = { fajr:'৫:০০', dhuhr:'১:০০', asr:'৪:০০', maghrib:'৬:১০', isha:'৭:২০' };
         database.ref('settings/namaz').once('value').then(snap => {
@@ -1059,7 +1062,6 @@
         }).catch(()=>{});
     }
 
-    // ==================== FAQs ====================
     function loadFaqs() {
         const faqs = [
             {q:'ভর্তি এবং সেশন ফি কত?', a:'শ্রেণি ভেদে ভর্তি এবং সেশন ফি ১,৫০০ থেকে ২,২০০ টাকা।'},
@@ -1088,7 +1090,6 @@
         ic.style.transform = a.classList.contains('hidden') ? 'rotate(0)' : 'rotate(180deg)';
     }
 
-    // ==================== Section Switch ====================
     function showSection(sectionId) {
         startLoading();
         ['publicView','loginSection','complaintSection','guardianDashboard','adminDashboard','admissionSection'].forEach(id => {
@@ -1105,7 +1106,6 @@
         setTimeout(finishLoading, 350);
     }
 
-    // ==================== Auth / Login ====================
     function quickAdminDemo() {
         document.getElementById('loginEmail').value = 'hmabusayedmisbah242@gmail.com';
         document.getElementById('loginPassword').value = '123456';
@@ -1162,7 +1162,6 @@
         b.innerText = currentUserRole === 'admin' ? 'অ্যাডমিন' : 'অভিভাবক (' + currentUserId + ')';
     }
 
-    // ==================== Notifications ====================
     function toggleNotifications() {
         const d = document.getElementById('notifDropdown');
         d.classList.toggle('hidden');
@@ -1185,7 +1184,6 @@
         list.innerHTML = entries.map(n => `<div class="p-2 bg-emerald-900/60 rounded-lg border border-emerald-800">${n.msg}</div>`).join('');
     });
 
-    // ==================== Calendar ====================
     function loadCalendarDataFromFirebase() {
         database.ref('calendarStatus').on('value', snap => {
             adminCalendarData = snap.val() || {};
@@ -1219,32 +1217,72 @@
         database.ref('calendarStatus/'+dv).set(sv).then(() => showToast('ক্যালেন্ডার আপডেটড'));
     }
 
-    // ==================== Students ====================
+    // ==================== Students (Serial Roster + Public/Hide + Delete) ====================
     function listenStudentList() {
         database.ref('students').on('value', snap => {
             const data = snap.val() || {};
             allStudentsCache = data;
-            const keys = Object.keys(data);
+            const entries = Object.entries(data);
+            const keys = entries.map(([k]) => k);
 
             const listContainer = document.getElementById('adminStudentList');
             const badge = document.getElementById('studentCountBadge');
-            if (badge) badge.innerText = keys.length;
+            if (badge) badge.innerText = entries.length;
+
             if (listContainer) {
                 listContainer.innerHTML = '';
-                if (keys.length === 0) listContainer.innerHTML = '<p class="text-slate-400 text-center py-2">কোনো ছাত্রের ডাটা নেই।</p>';
-                keys.forEach(key => {
-                    const s = data[key];
-                    const item = document.createElement('div');
-                    item.className = 'student-item flex justify-between items-center p-2 bg-emerald-950/80 border border-emerald-700/60 rounded-xl';
-                    item.setAttribute('data-keywords', (key + ' ' + (s.name||'')).toLowerCase());
-                    item.innerHTML = `<div><span class="font-bold text-amber-300">${key}</span>: ${s.name||'নাম নেই'} <span class="text-[10px] text-slate-400">(${s.classDetails||''})</span></div>
-                        <div class="flex gap-1">
-                            <button onclick="showIdCardPreview('${key}')" class="bg-blue-600 hover:bg-blue-700 text-white text-[10px] px-2 py-1 rounded-lg"><i class="fa-solid fa-id-card"></i></button>
-                            <button onclick="deleteStudent('${key}')" class="bg-red-600 hover:bg-red-700 text-white text-[10px] px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
-                        </div>`;
-                    listContainer.appendChild(item);
-                });
+                if (entries.length === 0) {
+                    listContainer.innerHTML = '<p class="text-slate-400 text-center py-2">কোনো ছাত্রের ডাটা নেই।</p>';
+                } else {
+                    entries.forEach(([key, s], index) => {
+                        const serial = index + 1;
+                        const isPublic = Boolean(s.isPublic);
+                        const classText = s.classDetails || [s.className, s.roll ? `Roll: ${s.roll}` : ''].filter(Boolean).join(' | ');
+                        const bloodText = s.bloodGroup ? s.bloodGroup : 'Not set (Optional)';
+                        const avatarHtml = s.photo
+                            ? `<img src="${s.photo}" alt="${s.name||key}" class="w-14 h-14 rounded-xl border border-gold-400 object-cover flex-shrink-0" onerror="this.style.display='none'">`
+                            : `<div class="w-14 h-14 rounded-xl border border-gold-400/50 bg-emerald-900 flex items-center justify-center text-gold-300 text-lg font-bold flex-shrink-0">${serial}</div>`;
+
+                        const item = document.createElement('div');
+                        item.className = 'student-item p-3 bg-emerald-950/85 border border-emerald-700/70 rounded-2xl space-y-2 shadow';
+                        item.setAttribute(
+                            'data-keywords',
+                            `${serial} ${key} ${s.name||''} ${s.fatherName||''} ${s.motherName||''} ${s.bloodGroup||''} ${s.address||''} ${classText}`.toLowerCase()
+                        );
+                        item.innerHTML = `
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="flex items-start gap-3">
+                                    <span class="px-2 py-1 rounded-lg bg-gold-500/20 text-gold-300 font-digital font-bold text-xs border border-gold-400/40">#${serial}</span>
+                                    ${avatarHtml}
+                                    <div class="space-y-0.5">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="font-bold text-amber-300 text-sm">${s.name || 'No Name'}</span>
+                                            <span class="text-[10px] font-mono bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded border border-emerald-700">ID: ${key}</span>
+                                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${isPublic ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-700/60 text-slate-300 border border-slate-600'}">${isPublic ? '🌐 Public' : '🙈 Hidden'}</span>
+                                        </div>
+                                        <p class="text-[11px] text-slate-200"><b>Father:</b> ${s.fatherName || '—'} &nbsp;|&nbsp; <b>Mother:</b> ${s.motherName || '—'}</p>
+                                        <p class="text-[11px] text-slate-300"><b>Class / Roll:</b> ${classText || '—'} &nbsp;|&nbsp; <b>Blood Group:</b> <span class="text-gold-300">${bloodText}</span></p>
+                                        <p class="text-[11px] text-emerald-200"><b>Address:</b> ${s.address || '—'} ${s.phone ? `| <b>Phone:</b> ${s.phone}` : ''}</p>
+                                    </div>
+                                </div>
+                                <div class="flex sm:flex-col gap-1.5 justify-end flex-shrink-0">
+                                    <button onclick="toggleStudentVisibility('${key}', ${!isPublic})" class="${isPublic ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-emerald-600 hover:bg-emerald-500 text-white'} text-[10px] px-2.5 py-1.5 rounded-lg font-bold transition">
+                                        <i class="fa-solid ${isPublic ? 'fa-eye-slash' : 'fa-eye'} mr-1"></i>${isPublic ? 'হাইড করুন' : 'পাবলিক করুন'}
+                                    </button>
+                                    <button onclick="showIdCardPreview('${key}')" class="bg-blue-600 hover:bg-blue-700 text-white text-[10px] px-2.5 py-1.5 rounded-lg font-bold transition">
+                                        <i class="fa-solid fa-id-card mr-1"></i>ID কার্ড
+                                    </button>
+                                    <button onclick="deleteStudent('${key}')" class="bg-red-600 hover:bg-red-700 text-white text-[10px] px-2.5 py-1.5 rounded-lg font-bold transition">
+                                        <i class="fa-solid fa-trash mr-1"></i>ডিলিট
+                                    </button>
+                                </div>
+                            </div>`;
+                        listContainer.appendChild(item);
+                    });
+                }
             }
+
+            renderPublicStudents(entries);
 
             ['targetStudentId','resStudentSelect','feeStudentSelect'].forEach(id => {
                 const sel = document.getElementById(id);
@@ -1265,31 +1303,96 @@
             renderAdminDueList();
         });
     }
+
+    function renderPublicStudents(entries) {
+        const sec = document.getElementById('publicStudentsSection');
+        const grid = document.getElementById('publicStudentsGrid');
+        if (!sec || !grid) return;
+        const pubList = entries.filter(([, s]) => Boolean(s && s.isPublic));
+        if (pubList.length === 0) {
+            sec.classList.add('hidden');
+            grid.innerHTML = '';
+            return;
+        }
+        sec.classList.remove('hidden');
+        grid.innerHTML = pubList.map(([key, s], idx) => {
+            const classText = s.classDetails || [s.className, s.roll ? `Roll: ${s.roll}` : ''].filter(Boolean).join(' | ');
+            return `
+                <div class="p-3.5 bg-emerald-950/75 border border-gold-500/25 rounded-2xl flex items-start gap-3">
+                    ${s.photo ? `<img src="${s.photo}" alt="${s.name||key}" class="w-12 h-12 rounded-xl border border-gold-400 object-cover flex-shrink-0" onerror="this.style.display='none'">` : `<div class="w-12 h-12 rounded-xl bg-emerald-900 border border-gold-400/40 flex items-center justify-center text-gold-300 font-bold flex-shrink-0">#${idx+1}</div>`}
+                    <div class="space-y-0.5 min-w-0">
+                        <p class="font-bold text-amber-300 truncate">${s.name || key}</p>
+                        <p class="text-[11px] text-emerald-200">${classText || '—'}</p>
+                        <p class="text-[10px] text-slate-300">Father: ${s.fatherName || '—'}</p>
+                        <p class="text-[10px] text-slate-300">Mother: ${s.motherName || '—'}</p>
+                        ${s.bloodGroup ? `<p class="text-[10px] text-gold-300">Blood Group: ${s.bloodGroup}</p>` : ''}
+                        <p class="text-[10px] text-slate-400 truncate">Address: ${s.address || '—'}</p>
+                    </div>
+                </div>`;
+        }).join('');
+    }
+
+    function toggleStudentVisibility(sid, nextPublic) {
+        database.ref('students/' + sid).update({ isPublic: Boolean(nextPublic) })
+            .then(() => showToast(nextPublic ? `${sid} পাবলিক করা হয়েছে` : `${sid} হাইড করা হয়েছে`))
+            .catch(() => showToast('আপডেট করা যায়নি', 'error'));
+    }
+
     function addNewStudent() {
         const id = document.getElementById('addStudentId').value.trim();
         const name = document.getElementById('addStudentName').value.trim();
-        const cls = document.getElementById('addStudentClass').value.trim();
+        const fatherName = document.getElementById('addStudentFatherName').value.trim();
+        const motherName = document.getElementById('addStudentMotherName').value.trim();
+        const bloodGroup = document.getElementById('addStudentBloodGroup').value.trim();
+        const className = document.getElementById('addStudentClass').value.trim();
+        const roll = document.getElementById('addStudentRoll').value.trim();
         const addr = document.getElementById('addStudentAddress').value.trim();
         const phone = document.getElementById('addStudentPhone').value.trim();
         const photo = document.getElementById('addStudentPhotoUrl').value.trim();
+        const isPublic = Boolean(document.getElementById('addStudentIsPublic')?.checked);
+
         if (!id || !name) return showToast('আইডি ও নাম দিন', 'warning');
+
+        const classDetails = [
+            className ? `Class: ${className}` : 'Class: 1',
+            roll ? `Roll: ${roll}` : ''
+        ].filter(Boolean).join(' | ');
+
         startLoading();
-        database.ref('students/'+id).set({
-            name, classDetails: cls || 'শ্রেণি: ১ম', address: addr || 'দিনাজপুর',
-            phone: phone || '', photo: photo || '',
-            attendance: 'উপস্থিত', feeStatus: 'পরিশোধিত', dueAmount: 0
+        database.ref('students/' + id).set({
+            name,
+            fatherName: fatherName || '',
+            motherName: motherName || '',
+            bloodGroup: bloodGroup || '',
+            className: className || '1',
+            roll: roll || '',
+            classDetails,
+            address: addr || 'Dinajpur',
+            phone: phone || '',
+            photo: photo || '',
+            isPublic,
+            attendance: 'উপস্থিত',
+            feeStatus: 'পরিশোধিত',
+            dueAmount: 0
         }).then(() => {
             finishLoading();
-            showToast('ছাত্র যুক্ত হয়েছে');
-            ['addStudentId','addStudentName','addStudentClass','addStudentAddress','addStudentPhone','addStudentPhotoUrl'].forEach(x=>{const e=document.getElementById(x);if(e)e.value='';});
+            showToast('নতুন ছাত্র যুক্ত হয়েছে ✅');
+            [
+                'addStudentId','addStudentName','addStudentFatherName','addStudentMotherName',
+                'addStudentClass','addStudentRoll','addStudentAddress','addStudentPhone','addStudentPhotoUrl'
+            ].forEach(x => { const e = document.getElementById(x); if (e) e.value = ''; });
+            const bgEl = document.getElementById('addStudentBloodGroup'); if (bgEl) bgEl.value = '';
+            const pubEl = document.getElementById('addStudentIsPublic'); if (pubEl) pubEl.checked = false;
             pushNotification(`নতুন ছাত্র যুক্ত: ${name} (${id})`);
         }).catch(() => { finishLoading(); showToast('সমস্যা হয়েছে', 'error'); });
     }
+
     async function deleteStudent(sid) {
-        if (await swalConfirm('ডিলিট?', `${sid} কে মুছে ফেলবেন?`)) {
-            database.ref('students/'+sid).remove().then(() => showToast('মুছে ফেলা হয়েছে'));
+        if (await swalConfirm('ডিলিট?', `${sid} কে স্থায়ীভাবে মুছে ফেলবেন?`)) {
+            database.ref('students/' + sid).remove().then(() => showToast('ছাত্র মুছে ফেলা হয়েছে'));
         }
     }
+
     function updateStudentData() {
         const tid = document.getElementById('targetStudentId').value;
         if (!tid) return showToast('শিক্ষার্থী নির্বাচন করুন', 'warning');
@@ -1303,27 +1406,36 @@
         database.ref('students/'+tid).update(obj).then(() => showToast(tid+' আপডেট সম্পন্ন'));
     }
 
-    // ==================== ID Card Preview ====================
+    // ==================== ID Card Preview & Print ====================
+    function buildIdCardHtml(studentId) {
+        const s = allStudentsCache[studentId] || {};
+        const classInfo = s.classDetails || [s.className, s.roll ? `Roll: ${s.roll}` : ''].filter(Boolean).join(' | ');
+        return `
+            <div style="width:350px;min-height:220px;background:linear-gradient(135deg,#064e3b,#022c22);color:#fff;border-radius:16px;border:2px solid #fbbf24;padding:14px 16px;box-sizing:border-box;margin:0 auto;font-family:'Hind Siliguri',sans-serif;position:relative;">
+                <div style="font-size:11px;color:#fbbf24;text-align:center;border-bottom:1px solid rgba(251,191,36,0.5);padding-bottom:6px;margin-bottom:10px;font-weight:bold;">আন-নূর ইন্টারন্যাশনাল মাদ্রাসা</div>
+                <div style="display:flex;gap:10px;align-items:center;">
+                    ${s.photo ? `<img src="${s.photo}" style="width:62px;height:62px;border-radius:10px;border:2px solid #fbbf24;object-fit:cover;flex-shrink:0;">` : `<div style="width:62px;height:62px;border-radius:10px;border:2px solid #fbbf24;background:#065f46;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">👤</div>`}
+                    <div style="flex:1;line-height:1.45;">
+                        <div style="font-size:15px;font-weight:bold;color:#fde047;">${s.name || studentId}</div>
+                        <div style="font-size:10px;color:#d1fae5;">${classInfo || ''}</div>
+                        <div style="font-size:10px;color:#d1fae5;">ID: <b>${studentId}</b>${s.bloodGroup ? ` | Blood: <b>${s.bloodGroup}</b>` : ''}</div>
+                        ${s.fatherName ? `<div style="font-size:10px;color:#e2e8f0;">Father: ${s.fatherName}</div>` : ''}
+                        ${s.motherName ? `<div style="font-size:10px;color:#e2e8f0;">Mother: ${s.motherName}</div>` : ''}
+                    </div>
+                </div>
+                <div style="margin-top:10px;padding-top:6px;border-top:1px dashed rgba(251,191,36,0.35);display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#cbd5e1;">
+                    <span>${s.address || '৭ নং উপশহর, সদর, দিনাজপুর'}</span>
+                    <span style="background:#fbbf24;color:#022c22;padding:2px 7px;border-radius:999px;font-weight:bold;">AN-NOOR</span>
+                </div>
+            </div>`;
+    }
+
     function showIdCardPreview(studentId) {
         const s = allStudentsCache[studentId];
         if (!s) return showToast('শিক্ষার্থী পাওয়া যায়নি', 'error');
-        const html = `
-            <div style="width:340px;height:210px;background:linear-gradient(135deg,#064e3b,#022c22);color:#fff;border-radius:16px;border:2px solid #fbbf24;padding:16px;box-sizing:border-box;margin:0 auto;font-family:'Hind Siliguri',sans-serif;position:relative;">
-                <div style="font-size:11px;color:#fbbf24;text-align:center;border-bottom:1px solid #fbbf24;padding-bottom:6px;margin-bottom:10px;font-weight:bold;">আন-নুর ইন্টারন্যাশনাল মাদ্রাসা</div>
-                <div style="display:flex;gap:10px;align-items:center;">
-                    ${s.photo ? `<img src="${s.photo}" style="width:60px;height:60px;border-radius:10px;border:2px solid #fbbf24;object-fit:cover;">` : `<div style="width:60px;height:60px;border-radius:10px;border:2px solid #fbbf24;background:#065f46;display:flex;align-items:center;justify-content:center;font-size:24px;">👤</div>`}
-                    <div style="flex:1;">
-                        <div style="font-size:16px;font-weight:bold;color:#fde047;">${s.name || studentId}</div>
-                        <div style="font-size:10px;color:#d1fae5;margin-top:3px;">${s.classDetails || ''}</div>
-                        <div style="font-size:10px;color:#d1fae5;">আইডি: <b>${studentId}</b></div>
-                    </div>
-                </div>
-                <div style="position:absolute;bottom:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fbbf24;color:#022c22;text-align:center;line-height:44px;font-weight:bold;font-size:13px;">আন</div>
-                <div style="position:absolute;bottom:18px;left:16px;font-size:9px;color:#94a3b8;">৭ নং উপশহর, সদর, দিনাজপুর</div>
-            </div>`;
         Swal.fire({
             title: 'শিক্ষার্থী আইডি কার্ড',
-            html,
+            html: buildIdCardHtml(studentId),
             showCancelButton: true,
             confirmButtonText: '<i class="fa fa-print"></i> প্রিন্ট',
             cancelButtonText: 'বন্ধ',
@@ -1332,23 +1444,13 @@
             if (r.isConfirmed) printIdCardFor(studentId);
         });
     }
+
     function printIdCardFor(studentId) {
         const s = allStudentsCache[studentId] || {};
-        const w = window.open('', '_blank', 'width=450,height=600');
+        const w = window.open('', '_blank', 'width=460,height=600');
         w.document.write(`<html><head><title>ID Card - ${s.name || studentId}</title>
-            <style>body{font-family:'Hind Siliguri',sans-serif;margin:0;padding:20px;background:#f0fdf4;}
-            .card{width:340px;height:210px;background:linear-gradient(135deg,#064e3b,#022c22);color:#fff;border-radius:16px;border:2px solid #fbbf24;padding:16px;box-sizing:border-box;margin:40px auto;position:relative;}
-            .header{font-size:11px;color:#fbbf24;text-align:center;border-bottom:1px solid #fbbf24;padding-bottom:6px;margin-bottom:10px;font-weight:bold;}
-            .name{font-size:16px;font-weight:bold;color:#fde047;}
-            .info{font-size:10px;color:#d1fae5;margin-top:3px;}
-            .logo{position:absolute;bottom:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fbbf24;color:#022c22;text-align:center;line-height:44px;font-weight:bold;font-size:13px;}
-            </style></head><body><div class="card">
-            <div class="header">আন-নূর ইন্টারন্যাশনাল মাদ্রাসা</div>
-            <div class="name">${s.name || studentId}</div>
-            <div class="info">${s.classDetails || ''}</div>
-            <div class="info">আইডি: <b>${studentId}</b></div>
-            <div class="info">৭ নং নিউটাউন, সদর, দিনাজপুর</div>
-            <div class="logo">1000053910.jpg</div></div></body></html>`);
+            <style>body{font-family:'Hind Siliguri',sans-serif;margin:0;padding:24px;background:#f0fdf4;}</style>
+            </head><body>${buildIdCardHtml(studentId)}</body></html>`);
         w.document.close(); w.focus();
         setTimeout(() => w.print(), 400);
     }
@@ -1817,6 +1919,10 @@
             document.getElementById('gStudentName').innerText = data.name || uid;
             document.getElementById('gStudentDetails').innerText = data.classDetails || '';
             document.getElementById('gDisplayId').innerText = uid;
+            const parentsEl = document.getElementById('gGuardianParents');
+            if (parentsEl) {
+                parentsEl.innerText = `Father: ${data.fatherName || '—'} | Mother: ${data.motherName || '—'}${data.bloodGroup ? ` | Blood: ${data.bloodGroup}` : ''}`;
+            }
             document.getElementById('gAttendance').innerText = data.attendance || 'উপস্থিত';
             document.getElementById('gFeeStatus').innerText = data.feeStatus || 'পরিশোধিত';
             document.getElementById('gDueAmount').innerText = (data.dueAmount || 0) + ' ৳';
@@ -1870,7 +1976,6 @@
         });
     }
 
-    // ==================== Admin Charts ====================
     function renderOverviewCharts() {
         const feeCtx = document.getElementById('adminFeeChart');
         const classCtx = document.getElementById('adminClassChart');
@@ -1889,8 +1994,9 @@
         if (classCtx) {
             const classes = {};
             students.forEach(s => {
-                const m = (s.classDetails||'').match(/শ্রেণি[:]?\s*([^\s|]+)/);
-                const k = m ? m[1] : 'অন্যান্য';
+                const raw = s.className || s.classDetails || '';
+                const m = raw.match(/(?:শ্রেণি|Class)[:]?\s*([^\s|]+)/i);
+                const k = m ? m[1] : (s.className || 'অন্যান্য');
                 classes[k] = (classes[k]||0)+1;
             });
             const labels = Object.keys(classes), data = Object.values(classes);
@@ -1917,7 +2023,6 @@
         });
     }
 
-    // ==================== Guardian ID / Report Print ====================
     function printIdCard() {
         const uid = document.getElementById('gDisplayId')?.innerText || 'Nur1';
         printIdCardFor(uid);
@@ -1942,7 +2047,6 @@
         setTimeout(() => w.print(), 400);
     }
 
-    // ==================== CSV Export ====================
     function downloadCSV(filename, rows) {
         const csv = rows.map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
         const blob = new Blob(['\uFEFF'+csv], { type:'text/csv;charset=utf-8' });
@@ -1951,8 +2055,12 @@
         URL.revokeObjectURL(url); showToast('ডাউনলোড শুরু হয়েছে');
     }
     function exportStudentsCSV() {
-        const rows = [['ID','নাম','শ্রেণি','মোবাইল','ঠিকানা','উপস্থিতি','ফি','বকেয়া']];
-        Object.entries(allStudentsCache).forEach(([k,s]) => rows.push([k,s.name||'',s.classDetails||'',s.phone||'',s.address||'',s.attendance||'',s.feeStatus||'',s.dueAmount||0]));
+        const rows = [['Serial','ID','Name','Father Name','Mother Name','Blood Group','Class / Roll','Address','Phone','Visibility','Attendance','Fee Status','Due']];
+        Object.entries(allStudentsCache).forEach(([k,s], i) => rows.push([
+            i+1, k, s.name||'', s.fatherName||'', s.motherName||'', s.bloodGroup||'',
+            s.classDetails||'', s.address||'', s.phone||'', s.isPublic?'Public':'Hidden',
+            s.attendance||'', s.feeStatus||'', s.dueAmount||0
+        ]));
         downloadCSV('students.csv', rows);
     }
     function exportFeesCSV() {
@@ -1970,7 +2078,6 @@
         downloadCSV('results.csv', rows);
     }
 
-    // ==================== Admin Settings ====================
     function loadSiteSettings() {
         const map = {
             'settings/hadith/text': 'settingsHadithText',
@@ -2055,7 +2162,6 @@
         }).catch(() => { finishLoading(); showToast('সমস্যা হয়েছে', 'error'); });
     }
 
-    // ==================== Tabs ====================
     function switchAdminTab(name) {
         document.querySelectorAll('[data-atab]').forEach(b => b.classList.toggle('active', b.dataset.atab === name));
         document.querySelectorAll('.admin-tab').forEach(el => el.classList.add('hidden'));
@@ -2077,4 +2183,4 @@
     }
 </script>
 </body>
-                                                  </html>
+                    </html>
