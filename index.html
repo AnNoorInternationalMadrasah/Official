@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>আন-নুর ইন্টারন্যাশনাল মাদ্রাসা — স্মার্ট প্রিমিয়াম প্যানেল</title>
+    <title>আন-নূর ইন্টারন্যাশনাল মাদ্রাসা — স্মার্ট প্রিমিয়াম প্যানেল</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -12,109 +13,342 @@
     <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
-    <!-- Firebase compat -->
+    <!-- Firebase Compat SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
-            theme: { extend: {
-                colors: {
-                    emerald: { 600:'#047857',700:'#065f46',800:'#064e3b',900:'#022c22',950:'#012019' },
-                    gold: { 300:'#fde047',400:'#fbbf24',500:'#f59e0b',600:'#d97706' }
-                },
-                fontFamily: { bengali:['"Hind Siliguri"','sans-serif'], digital:['"Orbitron"','sans-serif'] }
-            }}
-        }
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 600: '#047857', 700: '#065f46', 800: '#064e3b', 900: '#022c22', 950: '#012019' },
+                        gold: { 300: '#fde047', 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' }
+                    },
+                    fontFamily: {
+                        bengali: ['"Hind Siliguri"', 'sans-serif'],
+                        digital: ['"Orbitron"', 'sans-serif']
+                    }
+                }
+            }
+        };
     </script>
+
     <style>
+        /* Base Theme & Glassmorphism Styles */
         body {
             font-family: 'Hind Siliguri', sans-serif;
-            background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #0f172a 100%);
+            background: linear-gradient(125deg, #022c22 0%, #064e3b 35%, #042f2e 70%, #0f172a 100%);
+            background-size: 300% 300%;
             background-attachment: fixed;
             color: #f8fafc;
             transition: background .4s ease, color .3s ease;
+            padding-bottom: 120px;
+            animation: ambientBgShift 18s ease-in-out infinite;
+            overflow-x: hidden;
         }
         body.light-theme {
-            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #f0fdfa 100%);
+            background: linear-gradient(125deg, #ecfdf5 0%, #d1fae5 45%, #a7f3d0 75%, #f0fdfa 100%);
+            background-size: 300% 300%;
             color: #0f172a;
+            animation: ambientBgShift 18s ease-in-out infinite;
+        }
+        @keyframes ambientBgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Continuous Ambient Background Orbs & Grid */
+        .ambient-bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .ambient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.34;
+            will-change: transform;
+        }
+        .ambient-orb-1 {
+            width: 340px;
+            height: 340px;
+            top: -80px;
+            left: -80px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.45), rgba(16, 185, 129, 0.1));
+            animation: orbDriftOne 16s ease-in-out infinite alternate;
+        }
+        .ambient-orb-2 {
+            width: 420px;
+            height: 420px;
+            bottom: 40px;
+            right: -120px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.42), rgba(20, 184, 166, 0.08));
+            animation: orbDriftTwo 20s ease-in-out infinite alternate;
+        }
+        .ambient-orb-3 {
+            width: 260px;
+            height: 260px;
+            top: 42%;
+            left: 52%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 70%);
+            animation: orbDriftThree 14s ease-in-out infinite alternate;
+        }
+        .ambient-grid-glow {
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(rgba(251, 191, 36, 0.14) 1px, transparent 1px),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 48px 48px, 96px 96px, 96px 96px;
+            animation: gridPanSlow 28s linear infinite;
+            opacity: 0.65;
+        }
+        @keyframes orbDriftOne {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(110px, 95px) scale(1.18); }
+        }
+        @keyframes orbDriftTwo {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-125px, -85px) scale(1.22); }
+        }
+        @keyframes orbDriftThree {
+            0% { transform: translate(-50%, -50%) scale(0.92); }
+            100% { transform: translate(-35%, -65%) scale(1.2); }
+        }
+        @keyframes gridPanSlow {
+            0% { background-position: 0 0, 0 0, 0 0; }
+            100% { background-position: 96px 96px, 96px 0, 0 96px; }
+        }
+
+        header, #announcementBar, #quickNav, main, footer {
+            position: relative;
+            z-index: 2;
         }
         body.light-theme .glass-card {
-            background: rgba(255,255,255,0.85);
-            border-color: rgba(16,185,129,0.3);
+            background: rgba(255, 255, 255, 0.88);
+            border-color: rgba(16, 185, 129, 0.35);
             color: #0f172a;
         }
-        body.light-theme .glass-card h3, body.light-theme .glass-card h4 { color: #047857 !important; }
-        body.light-theme .text-slate-200, body.light-theme .text-slate-300 { color:#334155 !important; }
-        body.light-theme .text-slate-400 { color:#64748b !important; }
-        body.light-theme input, body.light-theme textarea, body.light-theme select {
-            background:#f8fafc !important; color:#0f172a !important; border-color:#cbd5e1 !important;
+        body.light-theme .glass-card h3,
+        body.light-theme .glass-card h4 {
+            color: #047857 !important;
+        }
+        body.light-theme .text-slate-200,
+        body.light-theme .text-slate-300 {
+            color: #334155 !important;
+        }
+        body.light-theme .text-slate-400 {
+            color: #64748b !important;
+        }
+        body.light-theme input:not(.neon-input),
+        body.light-theme textarea:not(.neon-input),
+        body.light-theme select:not(.neon-input) {
+            background: #f8fafc !important;
+            color: #0f172a !important;
+            border-color: #cbd5e1 !important;
         }
         .glass-card {
-            background: rgba(6,78,70,0.45);
+            background: rgba(6, 78, 70, 0.45);
             backdrop-filter: blur(14px);
-            border: 1px solid rgba(251,191,36,0.25);
-            box-shadow: 0 8px 32px 0 rgba(0,0,0,0.37);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
         }
-        .animate-marquee { white-space: nowrap; display:inline-block; animation: marquee 22s linear infinite; }
-        @keyframes marquee { 0%{transform:translateX(100%);} 100%{transform:translateX(-100%);} }
+        .animate-marquee {
+            white-space: nowrap;
+            display: inline-block;
+            animation: marquee 22s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
         .neon-clock {
             font-family: 'Orbitron', sans-serif;
-            text-shadow: 0 0 10px rgba(251,191,36,0.7), 0 0 20px rgba(245,158,11,0.5);
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.7), 0 0 20px rgba(245, 158, 11, 0.5);
             letter-spacing: 1px;
         }
-        .tab-btn { transition: all .2s; border-bottom: 2px solid transparent; }
-        .tab-btn.active { color: #fbbf24; border-bottom-color: #fbbf24; background: rgba(251,191,36,0.08); }
-        .tab-content { animation: fadeUp .35s ease; }
-        @keyframes fadeUp { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
-        .stat-card { transition: transform .2s, box-shadow .2s; }
-        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 15px 35px -10px rgba(251,191,36,0.4); }
-        .badge-pulse { animation: pulse 2s ease-in-out infinite; }
-        @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
-        @media print {
-            header, footer, .no-print, #quickNav, #mainNav, #announcementBar, #backToTop, #whatsappBtn { display:none !important; }
-            body { background: white !important; color: black !important; }
-            .glass-card { background:white !important; border:1px solid #333 !important; box-shadow:none !important; }
+        .tab-btn {
+            transition: all .25s cubic-bezier(0.22, 1, 0.36, 1);
+            border-bottom: 2px solid transparent;
         }
-        .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
-        .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(251,191,36,0.4); border-radius: 3px; }
-        .pulse-dot { animation: pulseDot 1.5s ease-in-out infinite; }
-        @keyframes pulseDot { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.3);opacity:0.6;} }
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            color: #fde047;
+        }
+        .tab-btn:active {
+            transform: scale(0.96);
+        }
+        .tab-btn.active {
+            color: #fbbf24;
+            border-bottom-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+            box-shadow: 0 4px 14px -4px rgba(251, 191, 36, 0.45);
+        }
+        .tab-content {
+            animation: fadeUp .35s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stat-card {
+            transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .25s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: 0 15px 35px -10px rgba(251, 191, 36, 0.45);
+        }
+        .float-gentle {
+            animation: floatGentle 4.5s ease-in-out infinite;
+        }
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .pulse-dot {
+            animation: pulseDot 1.5s ease-in-out infinite;
+        }
+        /* Universal Smooth Button Animation + Continuous Sheen */
+        button:not(.dock-nav-item):not(.no-btn-anim),
+        a[href^="tel:"].btn-anim {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.22s ease, background-color 0.22s ease;
+            will-change: transform;
+        }
+        button:not(.dock-nav-item):not(.no-btn-anim)::after,
+        a[href^="tel:"].btn-anim::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: skewX(-20deg);
+            animation: btnSheenLoop 4.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes btnSheenLoop {
+            0%, 72% { left: -120%; }
+            92%, 100% { left: 150%; }
+        }
+        button:not(.dock-nav-item):not(.no-btn-anim):hover,
+        a[href^="tel:"].btn-anim:hover {
+            transform: translateY(-2.5px) scale(1.03);
+            box-shadow: 0 10px 24px -6px rgba(251, 191, 36, 0.5);
+            filter: brightness(1.08);
+        }
+        button:not(.dock-nav-item):not(.no-btn-anim):active,
+        a[href^="tel:"].btn-anim:active {
+            transform: translateY(0px) scale(0.95);
+            box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.45);
+        }
+        button:not(.dock-nav-item):not(.no-btn-anim):hover i,
+        a[href^="tel:"].btn-anim:hover i {
+            transform: scale(1.16) rotate(-4deg);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
 
+        @media print {
+            header, footer, .no-print, #quickNav, #announcementBar, #backToTop, #whatsappBtn, #bottomNavWrapper, .ambient-bg-layer {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+                padding-bottom: 0 !important;
+            }
+            .glass-card {
+                background: white !important;
+                border: 1px solid #333 !important;
+                box-shadow: none !important;
+            }
+        }
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: rgba(251, 191, 36, 0.4);
+            border-radius: 3px;
+        }
+
+        /* Top Progress Bar, Floating Action Buttons & Skeleton */
         #nprogress-bar {
-            position: fixed; top: 0; left: 0; height: 3px; width: 0; opacity: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            opacity: 0;
             background: linear-gradient(90deg, #fbbf24, #f59e0b, #fde047, #fbbf24);
-            box-shadow: 0 0 10px rgba(251,191,36,0.9), 0 0 6px rgba(251,191,36,0.6);
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.9), 0 0 6px rgba(251, 191, 36, 0.6);
             z-index: 99999;
             transition: width 0.3s ease, opacity 0.3s ease;
             pointer-events: none;
         }
         #backToTop {
-            position: fixed; bottom: 90px; right: 20px;
-            width: 48px; height: 48px; border-radius: 50%;
+            position: fixed;
+            bottom: 152px;
+            right: 18px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
             background: linear-gradient(135deg, #fbbf24, #f59e0b);
-            color: #022c22; display: flex; align-items: center; justify-content: center;
-            font-size: 20px; border: none; cursor: pointer;
-            box-shadow: 0 6px 20px rgba(251,191,36,0.5);
-            z-index: 9990; opacity: 0; transform: translateY(20px);
+            color: #022c22;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(251, 191, 36, 0.5);
+            z-index: 9990;
+            opacity: 0;
+            transform: translateY(20px);
             transition: opacity .3s, transform .3s;
         }
-        #backToTop.show { opacity: 1; transform: translateY(0); }
+        #backToTop.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
         #whatsappBtn {
-            position: fixed; bottom: 25px; right: 20px;
-            width: 54px; height: 54px; border-radius: 50%;
-            background: #25d366; color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 26px; z-index: 9991; text-decoration: none;
-            box-shadow: 0 6px 20px rgba(37,211,102,0.5);
-            transition: transform .2s;
+            position: fixed;
+            bottom: 96px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #25d366;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            z-index: 9991;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1);
             animation: waPulse 2s infinite;
         }
-        #whatsappBtn:hover { transform: scale(1.1); }
+        #whatsappBtn:hover {
+            transform: scale(1.12) rotate(6deg);
+        }
+        #whatsappBtn:active {
+            transform: scale(0.95);
+        }
         @keyframes waPulse {
-            0%,100% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
-            50% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            50% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
         }
         .skeleton {
             background: linear-gradient(90deg, #0f172a 25%, #1e293b 50%, #0f172a 75%);
@@ -124,18 +358,327 @@
             color: transparent !important;
             pointer-events: none;
         }
-        @keyframes shimmer { 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ========== VIDEO 1: FLOATING ELEVATED BOTTOM DOCK NAVIGATION ========== */
+        #bottomNavWrapper {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9985;
+            width: min(96%, 540px);
+            pointer-events: none;
+        }
+        .dock-navigation {
+            pointer-events: auto;
+            position: relative;
+            width: 100%;
+            height: 70px;
+            background: #242433;
+            border-radius: 24px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 8px;
+            box-shadow:
+                inset 5px 5px 10px rgba(0, 0, 0, 0.5),
+                inset 5px 5px 20px rgba(255, 255, 255, 0.12),
+                inset -5px -5px 15px rgba(0, 0, 0, 0.75),
+                0 12px 28px rgba(0, 0, 0, 0.55);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+        }
+        .dock-nav-item {
+            position: relative;
+            list-style: none;
+            width: 74px;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            --glow-color: #22c55e;
+        }
+        .dock-nav-item[data-dock="home"] { --glow-color: #22c55e; }
+        .dock-nav-item[data-dock="admission"] { --glow-color: #38bdf8; }
+        .dock-nav-item[data-dock="login"] { --glow-color: #fbbf24; }
+        .dock-nav-item[data-dock="complaint"] { --glow-color: #f472b6; }
+        .dock-nav-item[data-dock="theme"] { --glow-color: #a78bfa; }
+
+        .dock-nav-item::before {
+            content: "";
+            position: absolute;
+            top: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #333;
+            border-radius: 50%;
+            transition: 0.45s ease;
+        }
+        .dock-nav-item.active::before {
+            background: var(--glow-color);
+            box-shadow:
+                0 0 5px var(--glow-color),
+                0 0 12px var(--glow-color),
+                0 0 22px var(--glow-color);
+        }
+        .dock-nav-link {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+        }
+        .dock-icon {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            color: #a8b2c1;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+            transition-delay: 0.1s;
+            z-index: 2;
+        }
+        .dock-icon::before {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            background: #17202a;
+            border-radius: 50%;
+            transform: scale(0);
+            transition: transform 0.4s ease;
+            z-index: -1;
+        }
+        .dock-nav-item.active .dock-icon {
+            transform: translateY(-22px);
+            background: var(--glow-color);
+            color: #071318;
+            box-shadow:
+                0 0 16px var(--glow-color),
+                5px 5px 8px rgba(0, 0, 0, 0.35),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.45);
+        }
+        .dock-nav-item.active .dock-icon::before {
+            transform: scale(1);
+        }
+        .dock-nav-item.active .dock-icon i {
+            color: #071318;
+        }
+        .dock-text {
+            position: absolute;
+            bottom: 7px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #f8fafc;
+            background: rgba(15, 23, 42, 0.92);
+            padding: 1px 8px;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            white-space: nowrap;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+        .dock-nav-item.active .dock-text {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.15s;
+        }
+
+        /* ========== VIDEO 2: NEON CONIC RING + 3D FLIP LOGIN / SIGNUP ========== */
+        .neon-auth-stage {
+            position: relative;
+            width: min(100%, 440px);
+            margin: 18px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1600px;
+            padding: 34px 16px;
+            border-radius: 34px;
+            background: radial-gradient(circle at center, rgba(4, 21, 28, 0.96), rgba(2, 12, 18, 0.98));
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            overflow: hidden;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+        }
+        .neon-ring-backdrop {
+            position: absolute;
+            width: 416px;
+            height: 416px;
+            max-width: 92vw;
+            max-height: 92vw;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                transparent 25deg,
+                #00ffff 85deg,
+                #0088ff 155deg,
+                transparent 205deg,
+                transparent 235deg,
+                #ff00ff 285deg,
+                #00ffff 335deg,
+                transparent 360deg
+            );
+            animation: neonRingSpin 7s linear infinite;
+            filter: drop-shadow(0 0 8px #00ffff) drop-shadow(0 0 18px #0088ff);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .neon-ring-backdrop::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            background: #04151c;
+        }
+        .neon-ring-inner {
+            position: absolute;
+            width: 392px;
+            height: 392px;
+            max-width: 86vw;
+            max-height: 86vw;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 255, 255, 0.28);
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.25), inset 0 0 14px rgba(0, 255, 255, 0.15);
+            animation: neonPulse 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 2;
+        }
+        @keyframes neonRingSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes neonPulse {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.015); opacity: 1; }
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 356px;
+            max-width: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.85s cubic-bezier(0.68, -0.35, 0.27, 1.35);
+            z-index: 5;
+        }
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-face {
+            width: 100%;
+            border-radius: 26px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: radial-gradient(circle at 30% 20%, rgba(16, 78, 70, 0.95), rgba(4, 21, 28, 0.98) 75%);
+            border: 1px solid rgba(0, 255, 255, 0.35);
+            box-shadow:
+                inset 8px 8px 24px rgba(255, 255, 255, 0.04),
+                inset -10px -10px 26px rgba(0, 0, 0, 0.75),
+                0 12px 35px rgba(0, 0, 0, 0.65);
+            padding: 24px 20px;
+        }
+        .flip-card-back {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .neon-title {
+            text-align: center;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.75), 0 0 22px rgba(0, 136, 255, 0.55);
+        }
+        .neon-input {
+            width: 100%;
+            height: 42px;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            background: rgba(5, 20, 28, 0.9) !important;
+            color: #ffffff !important;
+            outline: none;
+            font-size: 0.85rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .neon-input:focus {
+            border-color: #00ffff !important;
+            box-shadow: 0 0 12px rgba(0, 255, 255, 0.35), inset 2px 2px 6px rgba(0, 0, 0, 0.5);
+        }
+        .neon-shine-btn {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, rgba(0, 255, 255, 0.22), rgba(251, 191, 36, 0.28), rgba(0, 255, 255, 0.22));
+            border: 1px solid #00ffff;
+            color: #ffffff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .neon-shine-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 14px #00ffff, 0 0 24px rgba(0, 136, 255, 0.5);
+        }
+        .neon-shine-btn:active {
+            transform: scale(0.97);
+        }
+        .neon-shine-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            animation: neonBtnSweep 2.6s infinite;
+        }
+        @keyframes neonBtnSweep {
+            0% { left: -100%; }
+            55%, 100% { left: 135%; }
+        }
+        .neon-switch-link {
+            color: #00ffff;
+            font-weight: 700;
+            cursor: pointer;
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.55);
+        }
+        .neon-switch-link:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between">
 
 <div id="nprogress-bar"></div>
 
+<!-- Continuous Ambient Background Animation Layer -->
+<div class="ambient-bg-layer no-print" aria-hidden="true">
+    <div class="ambient-grid-glow"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+</div>
+
 <!-- HEADER -->
 <header class="bg-emerald-950/90 backdrop-blur-md text-white shadow-2xl sticky top-0 z-50 border-b border-gold-500/40 no-print">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center space-x-3 cursor-pointer" onclick="showSection('publicView')">
-            <img src="1000053910.jpg" alt="An-Noor Logo" class="w-11 h-11 rounded-full border-2 border-gold-400 object-cover shadow-lg shadow-gold-500/20" onerror="this.src='https://images.unsplash.com/photo-1519817650390-64a93db51149?w=120'">
+            <img src="1000053910.jpg" alt="Logo" class="w-11 h-11 rounded-full border-2 border-gold-400/60 object-cover flex-shrink-0 float-gentle" onerror="this.style.display='none'">
             <div>
                 <h1 class="font-bold text-base md:text-lg leading-tight text-amber-300 drop-shadow">আন-নূর ইন্টারন্যাশনাল মাদ্রাসা</h1>
                 <p class="text-[11px] text-emerald-200 hidden sm:block">৭ নং উপশহর, সদর, দিনাজপুর | হটলাইন: ০১৭৯৭১১১৫৪২</p>
@@ -143,7 +686,7 @@
         </div>
         <div class="flex items-center gap-2">
             <div class="relative">
-                <button onclick="toggleNotifications()" class="relative text-gold-300 hover:text-gold-400 p-2 rounded-full hover:bg-emerald-900/60 transition">
+                <button onclick="toggleNotifications()" class="relative text-gold-300 hover:text-gold-400 p-2 rounded-full hover:bg-emerald-900/60 transition" title="নোটিফিকেশন">
                     <i class="fa-solid fa-bell text-base"></i>
                     <span id="notifBadge" class="hidden absolute -top-0.5 -right-0.5 bg-red-500 text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center pulse-dot">0</span>
                 </button>
@@ -152,7 +695,7 @@
                     <div id="notifList" class="space-y-2 text-slate-300"><p class="text-center py-2 text-slate-500">কোনো নোটিফিকেশন নেই</p></div>
                 </div>
             </div>
-            <button onclick="toggleTheme()" id="themeBtn" class="text-gold-300 hover:text-gold-400 p-2 rounded-full hover:bg-emerald-900/60 transition" title="Theme Palette">
+            <button onclick="toggleTheme()" id="themeBtn" class="text-gold-300 hover:text-gold-400 p-2 rounded-full hover:bg-emerald-900/60 transition" title="থিম পরিবর্তন">
                 <i class="fa-solid fa-moon text-base"></i>
             </button>
             <span id="roleBadge" class="hidden text-[11px] bg-gradient-to-r from-gold-400 to-amber-500 text-emerald-950 font-extrabold px-3 py-1 rounded-full shadow-md">অভিভাবক</span>
@@ -177,12 +720,9 @@
 <!-- QUICK NAV -->
 <div id="quickNav" class="max-w-6xl mx-auto w-full px-4 pt-4 flex flex-wrap gap-2 justify-center text-xs no-print">
     <button onclick="showSection('publicView')" class="px-3.5 py-1.5 rounded-xl bg-emerald-800/80 text-gold-300 hover:bg-emerald-700 border border-emerald-600 font-semibold transition shadow"><i class="fa-solid fa-house mr-1"></i> মূল পেজ</button>
-    <button onclick="showSection('loginSection')" class="px-3.5 py-1.5 rounded-xl bg-gold-500 text-emerald-950 hover:bg-gold-400 font-bold transition shadow"><i class="fa-solid fa-user-lock mr-1"></i> পোর্টালে লগইন</button>
+    <button onclick="openActivePortalOrLogin()" class="px-3.5 py-1.5 rounded-xl bg-gold-500 text-emerald-950 hover:bg-gold-400 font-bold transition shadow"><i class="fa-solid fa-user-lock mr-1"></i> পোর্টালে লগইন</button>
     <button onclick="showSection('complaintSection')" class="px-3.5 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 hover:bg-amber-500/30 border border-amber-500/40 font-semibold transition shadow"><i class="fa-solid fa-comment-dots mr-1"></i> অভিযোগ বক্স</button>
     <button onclick="showSection('admissionSection')" class="px-3.5 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 border border-emerald-500/40 font-semibold transition shadow"><i class="fa-solid fa-user-plus mr-1"></i> অনলাইন ভর্তি</button>
-    <span class="text-slate-500 self-center">|</span>
-    <button onclick="quickAdminDemo()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40 hover:bg-amber-500/30 font-semibold">⚡ অ্যাডমিন লগইন</button>
-    <button onclick="quickGuardianDemo()" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 hover:bg-emerald-500/30 font-semibold">⚡ অভিভাবক লগইন</button>
 </div>
 
 <!-- MAIN CONTENT -->
@@ -190,7 +730,6 @@
 
 <!-- ========== 1. PUBLIC VIEW ========== -->
 <div id="publicView" class="space-y-6 tab-content">
-    <!-- Hero Banner -->
     <div class="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-950 text-white p-6 md:p-10 rounded-3xl shadow-2xl relative overflow-hidden border border-gold-500/30">
         <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl"><i class="fa-solid fa-mosque"></i></div>
         <div class="relative z-10 space-y-4">
@@ -198,14 +737,13 @@
             <h2 id="heroTitle" class="text-2xl md:text-4xl font-extrabold text-amber-300 leading-snug drop-shadow">দুনিয়ার শিক্ষা, আখেরাতের প্রস্তুতি — আমাদের মূল লক্ষ্য</h2>
             <p id="heroSubtitle" class="text-xs md:text-sm text-emerald-100 max-w-2xl leading-relaxed">আন-নূর ইন্টারন্যাশনাল মাদ্রাসায় নূরানী, আধুনিক সমন্বিত শিক্ষায় শিশুদের চরিত্র গঠন ও মানসম্মত শিক্ষাদান করা হয়।</p>
             <div class="pt-2 flex flex-wrap gap-3">
-                <button onclick="showSection('loginSection')" class="bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-bold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-xl transition"><i class="fa-solid fa-right-to-bracket mr-1"></i> লগইন করুন</button>
+                <button onclick="openActivePortalOrLogin()" class="bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-bold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-xl transition"><i class="fa-solid fa-right-to-bracket mr-1"></i> লগইন করুন</button>
                 <button onclick="showSection('admissionSection')" class="bg-emerald-700/80 hover:bg-emerald-600 text-white font-bold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-lg border border-emerald-500 transition"><i class="fa-solid fa-user-plus mr-1"></i> অনলাইনে ভর্তি</button>
-                <a href="tel:01797111542" class="bg-emerald-800/80 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-lg transition"><i class="fa-solid fa-phone mr-1"></i> ০১৭৯৭১১১৫৪২</a>
+                <a href="tel:01797111542" class="btn-anim inline-flex items-center bg-emerald-800/80 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl text-xs md:text-sm shadow-lg transition"><i class="fa-solid fa-phone mr-1"></i> ০১৭৯৭১১১৫৪২</a>
             </div>
         </div>
     </div>
 
-    <!-- Live Stats Bar -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="glass-card p-4 rounded-2xl text-center stat-card border-t-2 border-gold-400">
             <p class="text-2xl md:text-3xl font-bold text-gold-300 font-digital" id="statStudents">০</p>
@@ -225,13 +763,11 @@
         </div>
     </div>
 
-    <!-- Public Students Showcase (Only students marked public by Admin) -->
     <div id="publicStudentsSection" class="hidden glass-card p-5 rounded-2xl space-y-3 border border-gold-500/30">
         <h3 class="text-sm font-bold text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-users text-gold-400"></i> পাবলিক শিক্ষার্থী প্রোফাইল</h3>
         <div id="publicStudentsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs"></div>
     </div>
 
-    <!-- Namaz Times + Hadith -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="glass-card p-5 rounded-2xl space-y-2 border border-gold-500/30">
             <div class="flex items-center gap-2 text-amber-300 font-bold text-sm border-b border-emerald-700/50 pb-1">
@@ -254,7 +790,6 @@
         </div>
     </div>
 
-    <!-- Features -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="glass-card p-5 rounded-2xl space-y-2 border-t-4 border-emerald-500">
             <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xl font-bold"><i class="fa-solid fa-book-quran"></i></div>
@@ -273,7 +808,6 @@
         </div>
     </div>
 
-    <!-- Events -->
     <div class="glass-card p-5 rounded-2xl space-y-3 border border-emerald-700/50">
         <h3 class="text-sm font-bold text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-calendar-star text-gold-400"></i> আসন্ন ইভেন্ট ও প্রোগ্রাম</h3>
         <div id="eventsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -282,7 +816,6 @@
         </div>
     </div>
 
-    <!-- Gallery -->
     <div class="glass-card p-5 rounded-2xl space-y-3 border border-emerald-700/50">
         <h3 class="text-sm font-bold text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-images text-gold-400"></i> মাদ্রাসা ফটো ও ভিডিও গ্যালারি</h3>
         <div id="galleryContainer" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -295,7 +828,6 @@
         </div>
     </div>
 
-    <!-- Posts Feed -->
     <div class="glass-card p-5 rounded-2xl space-y-4 border border-gold-500/30">
         <div class="flex flex-col sm:flex-row justify-between items-center gap-2 border-b border-emerald-700/50 pb-2">
             <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-newspaper text-gold-400"></i> সর্বশেষ পোস্ট ও আপডেট</h3>
@@ -304,24 +836,21 @@
         <div id="publicPostsFeed" class="space-y-5"><p class="text-xs text-slate-400 text-center py-4">পোস্ট লোড হচ্ছে...</p></div>
     </div>
 
-    <!-- About -->
     <div class="glass-card p-6 rounded-2xl space-y-3 border border-emerald-700/50">
         <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2"><i class="fa-solid fa-circle-info text-gold-400"></i> আমাদের সম্পর্কে</h3>
-        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">আন-নূর ইন্টারন্যাশনাল মাদ্রাসা । দিনাজপুরের একটি অন্যতম দ্বীনি ও আধুনিক শিক্ষাপ্রতিষ্ঠান, যেখানে শিশুদের কুরআন, হাদিস ও আধুনিক শিক্ষার সমন্বয়ে গড়ে তোলা হয়। আমাদের অভিজ্ঞ শিক্ষকমণ্ডলী ও সুশৃঙ্খল পরিবেশ শিক্ষার্থীদের নৈতিক ও একাডেমিক উৎকর্ষ নিশ্চিত করে।</p>
+        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">আন-নূর ইন্টারন্যাশনাল মাদ্রাসা। দিনাজপুরের একটি অন্যতম দ্বীনি ও আধুনিক শিক্ষাপ্রতিষ্ঠান, যেখানে শিশুদের কুরআন, হাদিস ও আধুনিক শিক্ষার সমন্বয়ে গড়ে তোলা হয়। আমাদের অভিজ্ঞ শিক্ষকমণ্ডলী ও সুশৃঙ্খল পরিবেশ শিক্ষার্থীদের নৈতিক ও একাডেমিক উৎকর্ষ নিশ্চিত করে।</p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
             <div class="bg-emerald-950/60 rounded-xl p-3 text-xs"><i class="fa-solid fa-book text-gold-400 mr-1"></i><b class="text-gold-300">০১</b><p class="text-slate-300 mt-1">শুদ্ধ কুরআন তিলাওয়াত ও প্রাথমিক ইসলামিক শিক্ষা ২য় এবং ৩য় শ্রেণির শিক্ষার্থী।</p></div>
-            <div class="bg-emerald-950/60 rounded-xl p-3 text-xs"><i class="fa-solid fa-brain text-gold-400 mr-1"></i><b class="text-gold-300">০২</b><p class="text-slate-300 mt-1">প্রশিক্ষণপ্রাপ্ত শিক্ষকমন্ডলী দ্বারা বাংলা, ইংরেজি, আরবি, লেখা সুন্দর করার সু-ব্যবস্থা</p></div>
+            <div class="bg-emerald-950/60 rounded-xl p-3 text-xs"><i class="fa-solid fa-brain text-gold-400 mr-1"></i><b class="text-gold-300">০২</b><p class="text-slate-300 mt-1">প্রশিক্ষণপ্রাপ্ত শিক্ষকমন্ডলী দ্বারা বাংলা, ইংরেজি, আরবি, লেখা সুন্দর করার সু-ব্যবস্থা।</p></div>
             <div class="bg-emerald-950/60 rounded-xl p-3 text-xs"><i class="fa-solid fa-graduation-cap text-gold-400 mr-1"></i><b class="text-gold-300">০৩</b><p class="text-slate-300 mt-1">বাংলা, ইংরেজি, গণিত, আরবি, সাধারণ জ্ঞান ও বিজ্ঞান বিষয়ে পাঠদান।</p></div>
         </div>
     </div>
 
-    <!-- FAQ -->
     <div class="glass-card p-5 rounded-2xl space-y-2 border border-emerald-700/50">
         <h3 class="text-sm font-bold text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-circle-question text-gold-400"></i> সাধারণ জিজ্ঞাসা (FAQ)</h3>
         <div id="faqList" class="space-y-2"></div>
     </div>
 
-    <!-- Contact -->
     <div class="glass-card p-5 rounded-2xl space-y-3 border border-emerald-700/50">
         <h3 class="text-sm font-bold text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-address-book text-gold-400"></i> যোগাযোগ করুন</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -333,35 +862,102 @@
     </div>
 </div>
 
-<!-- ========== 2. LOGIN ========== -->
-<div id="loginSection" class="hidden glass-card p-6 md:p-8 rounded-3xl shadow-2xl max-w-md mx-auto my-6 border-t-4 border-gold-500 tab-content">
-    <div class="text-center mb-6">
-        <div class="w-16 h-16 mx-auto mb-3 bg-emerald-800/60 rounded-full flex items-center justify-center text-gold-400 border border-gold-500/30 shadow-inner"><i class="fa-solid fa-user-lock text-2xl"></i></div>
-        <h2 class="text-xl font-bold text-amber-300">পোর্টালে প্রবেশ করুন</h2>
-        <p class="text-xs text-slate-300 mt-1">আইডি (যেমন: Nur1) ও পাসওয়ার্ড দিয়ে প্রবেশ করুন</p>
+<!-- ========== 2. LOGIN (VIDEO 2 STYLE: NEON RING + 3D FLIP) ========== -->
+<div id="loginSection" class="hidden tab-content">
+    <div class="neon-auth-stage">
+        <div class="neon-ring-backdrop"></div>
+        <div class="neon-ring-inner"></div>
+
+        <div id="authFlipInner" class="flip-card-inner">
+            <!-- FRONT: LOGIN -->
+            <div class="flip-card-face">
+                <div class="text-center mb-4">
+                    <div class="w-12 h-12 mx-auto mb-2 rounded-full flex items-center justify-center text-cyan-300 border border-cyan-400/50 bg-cyan-950/60 shadow-inner">
+                        <i class="fa-solid fa-user-lock text-xl"></i>
+                    </div>
+                    <h2 class="text-xl font-extrabold neon-title">স্বাগতম</h2>
+                    <p class="text-[11px] text-cyan-200/80 mt-0.5">আপনার অ্যাকাউন্টে লগইন করুন</p>
+                </div>
+
+                <form onsubmit="handleLogin(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-cyan-100 mb-1">ইউজার আইডি / ইমেইল</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-cyan-400 text-xs"><i class="fa-solid fa-envelope"></i></span>
+                            <input type="text" id="loginEmail" required placeholder="আইডি বা ইমেইল ঠিকানা" class="neon-input pl-9 pr-3">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-semibold text-cyan-100 mb-1">পাসওয়ার্ড</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-cyan-400 text-xs"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password" id="loginPassword" required placeholder="পাসওয়ার্ড" class="neon-input pl-9 pr-10">
+                            <button type="button" onclick="togglePasswordVisibility('loginPassword', 'loginEyeIcon')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-cyan-300 hover:text-white text-xs" title="পাসওয়ার্ড দেখুন বা লুকান">
+                                <i id="loginEyeIcon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-[11px] pt-0.5">
+                        <label class="flex items-center gap-1.5 text-slate-200 cursor-pointer">
+                            <input type="checkbox" id="rememberMe" class="accent-cyan-400"> মনে রাখুন
+                        </label>
+                        <button type="button" onclick="forgotPassword()" class="neon-switch-link">পাসওয়ার্ড ভুলে গেছেন?</button>
+                    </div>
+
+                    <div id="loginError" class="hidden text-[11px] text-red-300 text-center font-medium bg-red-950/70 p-2 rounded-xl border border-red-500/40">
+                        ভুল আইডি অথবা পাসওয়ার্ড!
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="w-full neon-shine-btn py-2.5 rounded-full text-xs sm:text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-right-to-bracket"></i> লগইন
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center text-[11px] text-slate-300">
+                    অ্যাকাউন্ট নেই?
+                    <span onclick="flipAuthCard(true)" class="neon-switch-link ml-1">সাইন আপ</span>
+                </div>
+            </div>
+
+            <!-- BACK: 3D FLIP SIGN UP -->
+            <div class="flip-card-face flip-card-back">
+                <div class="text-center mb-3">
+                    <h2 class="text-lg font-extrabold neon-title">সাইন আপ</h2>
+                    <p class="text-[11px] text-cyan-200/80 mt-0.5">নতুন অ্যাকাউন্ট বা আইডি অনুরোধ পাঠান</p>
+                </div>
+
+                <form onsubmit="handleQuickSignupRequest(event)" class="space-y-2.5 text-xs">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-cyan-100 mb-1">পূর্ণ নাম</label>
+                        <input type="text" id="signupName" required placeholder="পূর্ণ নাম লিখুন" class="neon-input px-3.5">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-cyan-100 mb-1">মোবাইল বা ইমেইল</label>
+                        <input type="text" id="signupContact" required placeholder="মোবাইল নম্বর বা ইমেইল" class="neon-input px-3.5">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-cyan-100 mb-1">পাসওয়ার্ড</label>
+                        <div class="relative">
+                            <input type="password" id="signupPassword" required placeholder="পাসওয়ার্ড দিন" class="neon-input pl-3.5 pr-10">
+                            <button type="button" onclick="togglePasswordVisibility('signupPassword', 'signupEyeIcon')" class="absolute inset-y-0 right-0 flex items-center pr-3 text-cyan-300 hover:text-white text-xs" title="পাসওয়ার্ড দেখুন বা লুকান">
+                                <i id="signupEyeIcon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full neon-shine-btn py-2.5 rounded-full text-xs sm:text-sm mt-1">
+                        <i class="fa-solid fa-user-plus mr-1"></i> অ্যাকাউন্ট তৈরি করুন
+                    </button>
+                </form>
+
+                <div class="mt-4 text-center text-[11px] text-slate-300">
+                    ইতিমধ্যে অ্যাকাউন্ট আছে?
+                    <span onclick="flipAuthCard(false)" class="neon-switch-link ml-1">লগইন</span>
+                </div>
+            </div>
+        </div>
     </div>
-    <form onsubmit="handleLogin(event)" class="space-y-4">
-        <div>
-            <label class="block text-xs font-semibold text-slate-200 mb-1">ইউজার আইডি / ইমেইল</label>
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fa-solid fa-user"></i></span>
-                <input type="text" id="loginEmail" required placeholder="Nur1 অথবা admin email" class="w-full pl-10 pr-4 py-2.5 bg-emerald-950/80 border border-emerald-700 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-gold-400">
-            </div>
-        </div>
-        <div>
-            <label class="block text-xs font-semibold text-slate-200 mb-1">পাসওয়ার্ড</label>
-            <div class="relative">
-                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400"><i class="fa-solid fa-lock"></i></span>
-                <input type="password" id="loginPassword" required placeholder="••••••" class="w-full pl-10 pr-4 py-2.5 bg-emerald-950/80 border border-emerald-700 rounded-xl text-sm text-slate-100 focus:outline-none focus:border-gold-400">
-            </div>
-        </div>
-        <div class="flex justify-between items-center text-[11px]">
-            <label class="flex items-center gap-1.5 text-slate-300 cursor-pointer"><input type="checkbox" id="rememberMe" class="accent-gold-500"> মনে রাখুন</label>
-            <button type="button" onclick="forgotPassword()" class="text-gold-400 hover:underline font-semibold">পাসওয়ার্ড ভুলে গেছেন?</button>
-        </div>
-        <div id="loginError" class="hidden text-xs text-red-300 text-center font-medium bg-red-900/40 p-2.5 rounded-xl border border-red-500/40">⚠️ ভুল আইডি অথবা পাসওয়ার্ড!</div>
-        <button type="submit" id="loginSubmitBtn" class="w-full bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-500 hover:to-amber-600 text-emerald-950 font-bold py-3 rounded-xl shadow-lg transition text-sm flex items-center justify-center gap-2"><i class="fa-solid fa-right-to-bracket"></i> সাইন ইন</button>
-    </form>
 </div>
 
 <!-- ========== 3. COMPLAINT ========== -->
@@ -382,8 +978,10 @@
         <div>
             <label class="block font-semibold text-slate-200 mb-1">অভিযোগের ধরন:</label>
             <select id="complaintType" class="w-full p-2.5 bg-emerald-950/80 border border-emerald-700 rounded-xl text-slate-100">
-                <option value="academic">একাডেমিক</option><option value="fee">ফি সংক্রান্ত</option>
-                <option value="discipline">শৃঙ্খলা</option><option value="infrastructure">অবকাঠামো</option>
+                <option value="academic">একাডেমিক</option>
+                <option value="fee">ফি সংক্রান্ত</option>
+                <option value="discipline">শৃঙ্খলা</option>
+                <option value="infrastructure">অবকাঠামো</option>
                 <option value="other">অন্যান্য</option>
             </select>
         </div>
@@ -545,7 +1143,6 @@
         <button onclick="switchAdminTab('settings')" data-atab="settings" class="tab-btn px-3 py-2 whitespace-nowrap text-slate-300"><i class="fa-solid fa-gear mr-1"></i>সেটিংস</button>
     </div>
 
-    <!-- Overview -->
     <div id="aTab_overview" class="space-y-4 admin-tab">
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div class="glass-card p-4 rounded-2xl text-center stat-card border-t-2 border-gold-400"><p id="admStatStudents" class="text-2xl font-bold text-gold-300 font-digital">০</p><p class="text-[11px] text-slate-300 mt-1"><i class="fa-solid fa-user-graduate mr-1"></i> ছাত্র</p></div>
@@ -560,15 +1157,14 @@
         <div class="glass-card p-5 rounded-2xl space-y-3"><h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-clock-rotate-left text-gold-400 mr-1"></i> সাম্প্রতিক বকেয়া তালিকা</h4><div id="adminDueList" class="space-y-1 text-xs"><p class="text-slate-400 text-center py-2">লোড হচ্ছে...</p></div></div>
     </div>
 
-    <!-- Students (Admin Only Full Serial List + Add + Public/Hide + Delete) -->
     <div id="aTab_students" class="hidden space-y-4 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-4">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-user-plus text-gold-400"></i> নতুন ছাত্র যোগ করুন</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div><label class="block font-semibold text-slate-200 mb-1">ইউজার আইডি (যেমন: Nur21):</label><input type="text" id="addStudentId" placeholder="Nur21" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
                 <div><label class="block font-semibold text-slate-200 mb-1">নাম (ইংরেজি / বাংলা):</label><input type="text" id="addStudentName" placeholder="Md. Abdullah / মুহাম্মদ আব্দুল্লাহ" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">পিতার নাম (ইংরেজি / বাংলা):</label><input type="text" id="addStudentFatherName" placeholder="Md. Karim Uddin" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">মাতার নাম (ইংরেজি / বাংলা):</label><input type="text" id="addStudentMotherName" placeholder="Mst. Amena Begum" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">পিতার নাম:</label><input type="text" id="addStudentFatherName" placeholder="পিতার নাম" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">মাতার নাম:</label><input type="text" id="addStudentMotherName" placeholder="মাতার নাম" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
                 <div><label class="block font-semibold text-slate-200 mb-1">রক্তের গ্রুপ (ঐচ্ছিক):</label>
                     <select id="addStudentBloodGroup" class="w-full p-2.5 bg-emerald-950 border border-emerald-700 rounded-xl text-white">
                         <option value="">ঐচ্ছিক (নেই / জানা নেই)</option>
@@ -578,20 +1174,19 @@
                         <option value="AB+">AB+</option><option value="AB-">AB-</option>
                     </select>
                 </div>
-                <div><label class="block font-semibold text-slate-200 mb-1">শ্রেণি:</label><input type="text" id="addStudentClass" placeholder="Class 1 / ১ম শ্রেণি" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">রোল নম্বর:</label><input type="text" id="addStudentRoll" placeholder="01 / ০১" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">ঠিকানা (ইংরেজি / বাংলা):</label><input type="text" id="addStudentAddress" placeholder="7 No Upshohor, Sadar, Dinajpur" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">অভিভাবক মোবাইল:</label><input type="text" id="addStudentPhone" placeholder="017..." class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">শ্রেণি:</label><input type="text" id="addStudentClass" placeholder="১ম শ্রেণি" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">রোল নম্বর:</label><input type="text" id="addStudentRoll" placeholder="০১" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">ঠিকানা:</label><input type="text" id="addStudentAddress" placeholder="ঠিকানা" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">অভিভাবক মোবাইল:</label><input type="text" id="addStudentPhone" placeholder="০১৭..." class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
                 <div><label class="block font-semibold text-slate-200 mb-1">ছবি URL:</label><input type="text" id="addStudentPhotoUrl" placeholder="https://..." class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
             </div>
             <div class="flex items-center gap-2 text-xs pt-1">
                 <input type="checkbox" id="addStudentIsPublic" class="accent-gold-500 w-4 h-4">
-                <label for="addStudentIsPublic" class="text-slate-200 font-semibold cursor-pointer">পাবলিক প্রোফাইলে দৃশ্যমান রাখুন (চেক না করলে হাইড থাকবে)</label>
+                <label for="addStudentIsPublic" class="text-slate-200 font-semibold cursor-pointer">পাবলিক প্রোফাইলে দৃশ্যমান রাখুন</label>
             </div>
             <button onclick="addNewStudent()" class="w-full bg-gradient-to-r from-gold-400 to-amber-500 text-emerald-950 font-bold py-2.5 rounded-xl shadow transition text-xs flex items-center justify-center gap-2"><i class="fa-solid fa-plus-circle"></i> নতুন ছাত্র সেভ করুন</button>
         </div>
 
-        <!-- Serial Master Student Roster (Admin Only) -->
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <div class="flex flex-col sm:flex-row justify-between items-center gap-2 border-b border-emerald-700/50 pb-2">
                 <h4 class="font-bold text-sm text-amber-300"><i class="fa-solid fa-list-ol text-gold-400 mr-1"></i> সমস্ত শিক্ষার্থী সিরিয়াল তালিকা (<span id="studentCountBadge">০</span>)</h4>
@@ -603,7 +1198,6 @@
             <div id="adminStudentList" class="space-y-2.5 max-h-[32rem] overflow-y-auto text-xs scrollbar-thin"><p class="text-slate-400 text-center py-2">লোড হচ্ছে...</p></div>
         </div>
 
-        <!-- Quick Profile Update -->
         <div class="glass-card p-5 rounded-2xl space-y-4">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center gap-2"><i class="fa-solid fa-user-pen text-gold-400"></i> শিক্ষার্থী প্রোফাইল দ্রুত আপডেট</h4>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
@@ -618,7 +1212,6 @@
         </div>
     </div>
 
-    <!-- Teachers -->
     <div id="aTab_teachers" class="hidden space-y-4 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-chalkboard-user text-gold-400 mr-1"></i> নতুন শিক্ষক যোগ করুন</h4>
@@ -636,7 +1229,6 @@
         </div>
     </div>
 
-    <!-- Results -->
     <div id="aTab_results" class="hidden space-y-4 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-file-signature text-gold-400 mr-1"></i> পরীক্ষার রেজাল্ট এন্ট্রি</h4>
@@ -656,7 +1248,6 @@
         </div>
     </div>
 
-    <!-- Fees -->
     <div id="aTab_fees" class="hidden space-y-4 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-money-bill-wave text-gold-400 mr-1"></i> ফি কালেকশন এন্ট্রি</h4>
@@ -664,7 +1255,7 @@
                 <div><label class="block font-semibold text-slate-200 mb-1">শিক্ষার্থী:</label><select id="feeStudentSelect" class="w-full p-2.5 bg-emerald-950 border border-emerald-700 rounded-xl text-white"></select></div>
                 <div><label class="block font-semibold text-slate-200 mb-1">পরিমাণ (৳):</label><input type="number" id="feeAmount" placeholder="1500" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
                 <div><label class="block font-semibold text-slate-200 mb-1">মাস:</label><select id="feeMonth" class="w-full p-2.5 bg-emerald-950 border border-emerald-700 rounded-xl text-white"><option>জানুয়ারি</option><option>ফেব্রুয়ারি</option><option>মার্চ</option><option>এপ্রিল</option><option>মে</option><option>জুন</option><option>জুলাই</option><option>আগস্ট</option><option>সেপ্টেম্বর</option><option>অক্টোবর</option><option>নভেম্বর</option><option>ডিসেম্বর</option></select></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">পেমেন্ট মাধ্যম:</label><select id="feeMethod" class="w-full p-2.5 bg-emerald-950 border border-emerald-700 rounded-xl text-white"><option>ক্যাশ</option><option>bKash</option><option>Nagad</option><option>ব্যাংক</option></select></div>
+                <div><label class="block font-semibold text-slate-200 mb-1">পেমেন্ট মাধ্যম:</label><select id="feeMethod" class="w-full p-2.5 bg-emerald-950 border border-emerald-700 rounded-xl text-white"><option>ক্যাশ</option><option>বিকাশ</option><option>নগদ</option><option>ব্যাংক</option></select></div>
             </div>
             <button onclick="collectFee()" class="w-full bg-gradient-to-r from-gold-400 to-amber-500 text-emerald-950 font-bold py-2.5 rounded-xl text-xs"><i class="fa-solid fa-check mr-1"></i> ফি কালেক্ট করুন</button>
         </div>
@@ -674,7 +1265,6 @@
         </div>
     </div>
 
-    <!-- Posts -->
     <div id="aTab_posts" class="hidden space-y-3 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-pen-to-square text-gold-400 mr-1"></i> নতুন পোস্ট (ছবি/ভিডিও সহ)</h4>
@@ -693,7 +1283,6 @@
         </div>
     </div>
 
-    <!-- Gallery -->
     <div id="aTab_gallery" class="hidden space-y-3 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-photo-film text-gold-400 mr-1"></i> গ্যালারি ম্যানেজ</h4>
@@ -708,15 +1297,17 @@
         </div>
     </div>
 
-    <!-- Complaints -->
-    <div id="aTab_complaints" class="hidden space-y-3 admin-tab">
+    <div id="aTab_complaints" class="hidden space-y-4 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-2">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center justify-between"><span><i class="fa-solid fa-inbox text-gold-400 mr-1"></i> অভিভাবক অভিযোগসমূহ</span><span id="complaintCount" class="bg-red-500/20 text-red-300 text-[10px] px-2 py-0.5 rounded-full font-bold border border-red-500/30">০টি</span></h4>
             <div id="adminComplaintsList" class="space-y-2 max-h-96 overflow-y-auto text-xs scrollbar-thin"><p class="text-slate-400 text-center py-4">কোনো অভিযোগ নেই।</p></div>
         </div>
+        <div class="glass-card p-5 rounded-2xl space-y-2">
+            <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2 flex items-center justify-between"><span><i class="fa-solid fa-user-check text-gold-400 mr-1"></i> নতুন আইডি / সাইন-আপ অনুরোধ</span><span id="signupReqCount" class="bg-cyan-500/20 text-cyan-300 text-[10px] px-2 py-0.5 rounded-full font-bold border border-cyan-500/30">০টি</span></h4>
+            <div id="adminSignupRequestsList" class="space-y-2 max-h-72 overflow-y-auto text-xs scrollbar-thin"><p class="text-slate-400 text-center py-3">কোনো অনুরোধ নেই।</p></div>
+        </div>
     </div>
 
-    <!-- Notices -->
     <div id="aTab_notices" class="hidden space-y-3 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-bullhorn text-gold-400 mr-1"></i> স্ক্রলিং নোটিশ</h4>
@@ -739,7 +1330,6 @@
         </div>
     </div>
 
-    <!-- Calendar -->
     <div id="aTab_calendar" class="hidden space-y-3 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-calendar-check text-gold-400 mr-1"></i> ক্যালেন্ডার ছুটি ও উপস্থিতি</h4>
@@ -751,7 +1341,6 @@
         </div>
     </div>
 
-    <!-- Reports -->
     <div id="aTab_reports" class="hidden space-y-3 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-chart-pie text-gold-400 mr-1"></i> রিপোর্ট ও এক্সপোর্ট</h4>
@@ -764,7 +1353,6 @@
         </div>
     </div>
 
-    <!-- Settings -->
     <div id="aTab_settings" class="hidden space-y-4 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-book-quran text-gold-400 mr-1"></i> হাদিস সম্পাদনা</h4>
@@ -805,7 +1393,6 @@
             <button onclick="backupAllData()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl text-xs"><i class="fa-solid fa-download mr-1"></i> সম্পূর্ণ ডেটা JSON ডাউনলোড</button>
         </div>
     </div>
-
 </div>
 
 </main>
@@ -817,12 +1404,48 @@
             <button onclick="showSection('publicView')" class="hover:text-gold-400">হোম</button>
             <button onclick="showSection('admissionSection')" class="hover:text-gold-400">ভর্তি</button>
             <button onclick="showSection('complaintSection')" class="hover:text-gold-400">অভিযোগ</button>
-            <button onclick="showSection('loginSection')" class="hover:text-gold-400">লগইন</button>
+            <button onclick="openActivePortalOrLogin()" class="hover:text-gold-400">লগইন</button>
         </div>
         <p>পরিচালনায়: <strong>আন-নূর ইন্টারন্যাশনাল মাদ্রাসা</strong> | স্মার্ট ডিজিটাল এডুকেশন সিস্টেম © ২০২৬</p>
         <p class="text-[10px] text-slate-500">Developed with ❤️ HM Abu Sayed Misbah</p>
     </div>
 </footer>
+
+<!-- VIDEO 1 STYLE: ELEVATED BOTTOM NAVIGATION BAR -->
+<div id="bottomNavWrapper" class="no-print">
+    <ul class="dock-navigation">
+        <li class="dock-nav-item active" data-dock="home" onclick="handleDockClick('home', () => showSection('publicView'))">
+            <a href="javascript:void(0)" class="dock-nav-link">
+                <span class="dock-icon"><i class="fa-solid fa-house"></i></span>
+                <span class="dock-text">হোম</span>
+            </a>
+        </li>
+        <li class="dock-nav-item" data-dock="admission" onclick="handleDockClick('admission', () => showSection('admissionSection'))">
+            <a href="javascript:void(0)" class="dock-nav-link">
+                <span class="dock-icon"><i class="fa-solid fa-user-plus"></i></span>
+                <span class="dock-text">ভর্তি</span>
+            </a>
+        </li>
+        <li class="dock-nav-item" data-dock="login" onclick="handleDockClick('login', () => openActivePortalOrLogin())">
+            <a href="javascript:void(0)" class="dock-nav-link">
+                <span class="dock-icon"><i class="fa-solid fa-user-lock"></i></span>
+                <span id="dockLoginLabel" class="dock-text">লগইন</span>
+            </a>
+        </li>
+        <li class="dock-nav-item" data-dock="complaint" onclick="handleDockClick('complaint', () => showSection('complaintSection'))">
+            <a href="javascript:void(0)" class="dock-nav-link">
+                <span class="dock-icon"><i class="fa-solid fa-comment-dots"></i></span>
+                <span class="dock-text">অভিযোগ</span>
+            </a>
+        </li>
+        <li class="dock-nav-item" data-dock="theme" onclick="handleDockClick('theme', () => toggleTheme(), false)">
+            <a href="javascript:void(0)" class="dock-nav-link">
+                <span class="dock-icon"><i class="fa-solid fa-palette"></i></span>
+                <span class="dock-text">থিম</span>
+            </a>
+        </li>
+    </ul>
+</div>
 
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="উপরে যান">
     <i class="fa-solid fa-arrow-up"></i>
@@ -833,6 +1456,7 @@
 </a>
 
 <script>
+    // Firebase Configuration & Initialization
     const firebaseConfig = {
         apiKey: "AIzaSyDlX9EiOIisDR_n22nY47kZBWUvcvYEd3E",
         authDomain: "misbah-feed0.firebaseapp.com",
@@ -843,20 +1467,34 @@
         appId: "1:117643854786:web:d0fcc3f44a825e6f74d8c5b",
         measurementId: "G-GWENW8Q1J6"
     };
-    const app = firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const database = firebase.database();
 
-    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+    let auth = null;
+    let database = null;
 
+    try {
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        auth = firebase.auth();
+        database = firebase.database();
+        auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    } catch (initErr) {
+        console.error('Firebase initialization error:', initErr);
+    }
+
+    // Application State & Caches
     let currentUserRole = null;
     let currentUserId = null;
     let adminCalendarData = {};
     let allStudentsCache = {};
     let allPostsCache = {};
-    let guardianProgressChartInstance = null, adminFeeChartInstance = null, adminClassChartInstance = null;
+    let guardianProgressChartInstance = null;
+    let adminFeeChartInstance = null;
+    let adminClassChartInstance = null;
     let isLightTheme = false;
+    let clockIntervalId = null;
 
+    // Top Progress Bar Helpers
     let __loadingTicker = null;
     function startLoading() {
         const bar = document.getElementById('nprogress-bar');
@@ -882,21 +1520,31 @@
         }, 200);
     }
 
-    function showToast(msg, type='success') {
-        Toastify({
-            text: msg,
-            duration: 3000,
-            gravity: 'top',
-            position: 'right',
-            backgroundColor: type==='error' ? '#dc2626' : type==='warning' ? '#f59e0b' : '#047857',
-            stopOnFocus: true,
-        }).showToast();
+    // Notification Toast & SweetAlert Helpers (Non-blocking UI)
+    function showToast(msg, type = 'success') {
+        try {
+            Toastify({
+                text: msg,
+                duration: 3000,
+                gravity: 'top',
+                position: 'right',
+                backgroundColor: type === 'error' ? '#dc2626' : type === 'warning' ? '#f59e0b' : '#047857',
+                stopOnFocus: true,
+            }).showToast();
+        } catch (_) {
+            console.log(msg);
+        }
     }
     const swalConfirm = (title, text) => Swal.fire({
-        title, text, icon:'warning', showCancelButton:true,
-        confirmButtonColor:'#047857', cancelButtonColor:'#dc2626',
-        confirmButtonText:'হ্যাঁ', cancelButtonText:'বাতিল'
-    }).then(r => r.isConfirmed);
+        title,
+        text,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#047857',
+        cancelButtonColor: '#dc2626',
+        confirmButtonText: 'হ্যাঁ',
+        cancelButtonText: 'বাতিল'
+    }).then(r => Boolean(r.isConfirmed));
 
     function debounce(fn, delay = 250) {
         let t;
@@ -906,36 +1554,131 @@
         };
     }
 
+    // Theme Toggle
     function toggleTheme() {
         isLightTheme = !isLightTheme;
         document.body.classList.toggle('light-theme', isLightTheme);
-        document.getElementById('themeBtn').innerHTML = isLightTheme ? '<i class="fa-solid fa-sun text-base"></i>' : '<i class="fa-solid fa-moon text-base"></i>';
-        localStorage.setItem('annoor-theme', isLightTheme ? 'light' : 'dark');
-    }
-    (function initTheme(){
-        if(localStorage.getItem('annoor-theme')==='light'){
-            isLightTheme=true;
-            document.body.classList.add('light-theme');
-            const b = document.getElementById('themeBtn');
-            if(b) b.innerHTML = '<i class="fa-solid fa-sun text-base"></i>';
+        const btn = document.getElementById('themeBtn');
+        if (btn) {
+            btn.innerHTML = isLightTheme
+                ? '<i class="fa-solid fa-sun text-base"></i>'
+                : '<i class="fa-solid fa-moon text-base"></i>';
         }
+        try { localStorage.setItem('annoor-theme', isLightTheme ? 'light' : 'dark'); } catch (_) {}
+    }
+    (function initTheme() {
+        try {
+            if (localStorage.getItem('annoor-theme') === 'light') {
+                isLightTheme = true;
+                document.body.classList.add('light-theme');
+                const b = document.getElementById('themeBtn');
+                if (b) b.innerHTML = '<i class="fa-solid fa-sun text-base"></i>';
+            }
+        } catch (_) {}
     })();
 
+    // Bottom Dock & 3D Flip Auth Controllers
+    function setActiveDock(dockName) {
+        document.querySelectorAll('.dock-nav-item').forEach(el => {
+            el.classList.toggle('active', el.dataset.dock === dockName);
+        });
+    }
+    function updateDockLoginLabel() {
+        const lbl = document.getElementById('dockLoginLabel');
+        if (!lbl) return;
+        lbl.innerText = currentUserRole ? 'প্যানেল' : 'লগইন';
+    }
+    function handleDockClick(dockName, actionFn, changeActive = true) {
+        if (changeActive) setActiveDock(dockName);
+        if (typeof actionFn === 'function') actionFn();
+    }
+    function openActivePortalOrLogin() {
+        if (currentUserRole === 'admin') {
+            showSection('adminDashboard');
+        } else if (currentUserRole === 'guardian') {
+            showSection('guardianDashboard');
+        } else {
+            flipAuthCard(false);
+            showSection('loginSection');
+        }
+    }
+    function togglePasswordVisibility(inputId, iconId) {
+        const inp = document.getElementById(inputId);
+        const ic = document.getElementById(iconId);
+        if (!inp) return;
+        const isPass = inp.type === 'password';
+        inp.type = isPass ? 'text' : 'password';
+        if (ic) {
+            ic.classList.toggle('fa-eye', !isPass);
+            ic.classList.toggle('fa-eye-slash', isPass);
+        }
+    }
+    function flipAuthCard(showSignup) {
+        const inner = document.getElementById('authFlipInner');
+        if (!inner) return;
+        inner.classList.toggle('is-flipped', Boolean(showSignup));
+    }
+
+    function handleQuickSignupRequest(e) {
+        e.preventDefault();
+        if (!database) return showToast('ডাটাবেস সংযোগ নেই', 'error');
+        const name = document.getElementById('signupName').value.trim();
+        const contact = document.getElementById('signupContact').value.trim();
+        const pass = document.getElementById('signupPassword').value.trim();
+        if (!name || !contact || !pass) return showToast('সব তথ্য দিন', 'warning');
+
+        startLoading();
+        database.ref('accountRequests').push({
+            name,
+            contact,
+            requestedPasswordSet: true,
+            status: 'pending',
+            submittedAt: new Date().toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' }),
+            ts: Date.now()
+        }).then(() => {
+            finishLoading();
+            showToast('আপনার অনুরোধ জমা হয়েছে ✅');
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupContact').value = '';
+            document.getElementById('signupPassword').value = '';
+            flipAuthCard(false);
+            pushNotification(`নতুন আইডি অনুরোধ: ${name}`);
+        }).catch(() => {
+            finishLoading();
+            showToast('অনুরোধ পাঠানো যায়নি', 'error');
+        });
+    }
+
+    // Safe Embed URL Converter for YouTube Links
+    function toEmbedUrl(rawUrl) {
+        if (!rawUrl) return '';
+        const watchMatch = rawUrl.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+        if (watchMatch) return `https://www.youtube.com/embed/${watchMatch[1]}`;
+        const shortMatch = rawUrl.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+        if (shortMatch) return `https://www.youtube.com/embed/${shortMatch[1]}`;
+        return rawUrl;
+    }
+
+    // Live Bengali Clock
     function startLiveClock() {
-        const bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
-        const toBn = s => String(s).split('').map(c=>bnNums[c]||c).join('');
-        setInterval(() => {
+        if (clockIntervalId) clearInterval(clockIntervalId);
+        const bnNums = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        const toBn = s => String(s).split('').map(c => bnNums[c] || c).join('');
+        const tick = () => {
             const now = new Date();
             let h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
             const ampm = h >= 12 ? 'PM' : 'AM';
             h = h % 12 || 12;
-            const time = `${toBn(String(h).padStart(2,'0'))}:${toBn(String(m).padStart(2,'0'))}:${toBn(String(s).padStart(2,'0'))} ${ampm}`;
-            const ds = now.toLocaleDateString('bn-BD', { year:'numeric', month:'long', day:'numeric' });
+            const time = `${toBn(String(h).padStart(2, '0'))}:${toBn(String(m).padStart(2, '0'))}:${toBn(String(s).padStart(2, '0'))} ${ampm}`;
+            const ds = now.toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' });
             const el = document.getElementById('liveClock');
             if (el) el.innerText = `🕒 ${ds} | ${time}`;
-        }, 1000);
+        };
+        tick();
+        clockIntervalId = setInterval(tick, 1000);
     }
 
+    // Debounced Search Filters
     const __filterStudentsDebounced = debounce(() => {
         const q = (document.getElementById('studentSearchInput')?.value || '').toLowerCase();
         document.querySelectorAll('.student-item').forEach(item => {
@@ -952,18 +1695,12 @@
     }, 180);
     function filterPosts() { __filterPostsDebounced(); }
 
-    window.onload = function() {
+    // Initial Bootstrap
+    window.addEventListener('DOMContentLoaded', () => {
         startLoading();
         startLiveClock();
-        listenGlobalSettings();
-        loadCalendarDataFromFirebase();
-        loadPublicPostsFeed();
-        loadGalleryFromFirebase();
-        listenStudentList();
-        listenTeachers();
-        listenEvents();
         loadFaqs();
-        setupNamazTimes();
+        applyNamazValues(null);
 
         const mEl = document.getElementById('calendarMonthSelect');
         const yEl = document.getElementById('calendarYearSelect');
@@ -979,7 +1716,18 @@
             }
             yEl.value = String(curYear);
         }
-        setTimeout(() => renderDynamicCalendar(), 400);
+        renderDynamicCalendar();
+
+        if (database) {
+            listenGlobalSettings();
+            listenNotifications();
+            loadCalendarDataFromFirebase();
+            loadPublicPostsFeed();
+            loadGalleryFromFirebase();
+            listenStudentList();
+            listenTeachers();
+            listenEvents();
+        }
 
         document.addEventListener('click', (e) => {
             const notif = document.getElementById('notifDropdown');
@@ -990,7 +1738,7 @@
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.altKey && e.key.toLowerCase() === 'l') { e.preventDefault(); showSection('loginSection'); }
+            if (e.altKey && e.key.toLowerCase() === 'l') { e.preventDefault(); openActivePortalOrLogin(); }
             if (e.altKey && e.key.toLowerCase() === 'h') { e.preventDefault(); showSection('publicView'); }
             if (e.key === 'Escape') {
                 const nd = document.getElementById('notifDropdown');
@@ -1005,28 +1753,44 @@
             else btn.classList.remove('show');
         }, { passive: true });
 
-        auth.onAuthStateChanged((user) => {
-            if (user) {
-                if (user.email === 'hmabusayedmisbah242@gmail.com') {
-                    currentUserRole = 'admin'; currentUserId = 'Admin';
-                    setupNavAfterLogin(); showSection('adminDashboard'); fetchComplaintsForAdmin();
-                    setTimeout(renderOverviewCharts, 150);
+        if (auth) {
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    if (user.email === 'hmabusayedmisbah242@gmail.com') {
+                        currentUserRole = 'admin';
+                        currentUserId = 'Admin';
+                        setupNavAfterLogin();
+                        showSection('adminDashboard');
+                        fetchComplaintsForAdmin();
+                        fetchSignupRequestsForAdmin();
+                        setTimeout(renderOverviewCharts, 150);
+                    } else {
+                        currentUserRole = 'guardian';
+                        const rawPrefix = (user.email || '').split('@')[0] || '';
+                        currentUserId = rawPrefix.charAt(0).toUpperCase() + rawPrefix.slice(1);
+                        setupNavAfterLogin();
+                        fetchStudentData(currentUserId);
+                        showSection('guardianDashboard');
+                    }
                 } else {
-                    currentUserRole = 'guardian';
-                    const prefix = user.email.split('@')[0];
-                    currentUserId = prefix.charAt(0).toUpperCase() + prefix.slice(1);
-                    setupNavAfterLogin(); fetchStudentData(currentUserId); showSection('guardianDashboard');
+                    currentUserRole = null;
+                    currentUserId = null;
+                    updateDockLoginLabel();
                 }
-            }
+                finishLoading();
+            });
+        } else {
             finishLoading();
-        });
+        }
 
         setTimeout(finishLoading, 1500);
-    };
+    });
 
+    // Global Settings Listeners
     function listenGlobalSettings() {
         database.ref('settings/notice').on('value', (snap) => {
-            const v = snap.val(); if (v) {
+            const v = snap.val();
+            if (v) {
                 const el = document.getElementById('liveNoticeBar');
                 if (el) el.innerText = v;
             }
@@ -1036,48 +1800,52 @@
             if (d) {
                 const t = document.getElementById('displayHadithText');
                 const r = document.getElementById('displayHadithRef');
-                if (t) t.innerText = `"${d.text}"`;
-                if (r) r.innerText = `— ${d.ref}`;
+                if (t && d.text) t.innerText = `"${d.text}"`;
+                if (r && d.ref) r.innerText = `— ${d.ref}`;
             }
         });
         database.ref('settings/hero').on('value', (snap) => {
-            const h = snap.val(); if (!h) return;
+            const h = snap.val();
+            if (!h) return;
             const titleEl = document.getElementById('heroTitle');
             const subEl = document.getElementById('heroSubtitle');
             if (titleEl && h.title) titleEl.innerText = h.title;
             if (subEl && h.subtitle) subEl.innerText = h.subtitle;
         });
+        database.ref('settings/namaz').on('value', (snap) => {
+            applyNamazValues(snap.val());
+        });
     }
 
-    function setupNamazTimes() {
-        const tl = { fajr:'৫:০০', dhuhr:'১:০০', asr:'৪:০০', maghrib:'৬:১০', isha:'৭:২০' };
-        database.ref('settings/namaz').once('value').then(snap => {
-            const data = snap.val() || tl;
-            const el = id => document.getElementById(id);
-            if(el('namazFajr')) el('namazFajr').innerText = data.fajr || tl.fajr;
-            if(el('namazDhuhr')) el('namazDhuhr').innerText = data.dhuhr || tl.dhuhr;
-            if(el('namazAsr')) el('namazAsr').innerText = data.asr || tl.asr;
-            if(el('namazMaghrib')) el('namazMaghrib').innerText = data.maghrib || tl.maghrib;
-            if(el('namazIsha')) el('namazIsha').innerText = data.isha || tl.isha;
-        }).catch(()=>{});
+    function applyNamazValues(data) {
+        const tl = { fajr: '৫:০০', dhuhr: '১:০০', asr: '৪:০০', maghrib: '৬:১০', isha: '৭:২০' };
+        const d = data || tl;
+        const el = id => document.getElementById(id);
+        if (el('namazFajr')) el('namazFajr').innerText = d.fajr || tl.fajr;
+        if (el('namazDhuhr')) el('namazDhuhr').innerText = d.dhuhr || tl.dhuhr;
+        if (el('namazAsr')) el('namazAsr').innerText = d.asr || tl.asr;
+        if (el('namazMaghrib')) el('namazMaghrib').innerText = d.maghrib || tl.maghrib;
+        if (el('namazIsha')) el('namazIsha').innerText = d.isha || tl.isha;
     }
 
+    // FAQ Builder
     function loadFaqs() {
         const faqs = [
-            {q:'ভর্তি এবং সেশন ফি কত?', a:'শ্রেণি ভেদে ভর্তি এবং সেশন ফি ১,৫০০ থেকে ২,২০০ টাকা।'},
-            {q:'মাসিক বেতন কত?', a:'প্লে-নার্সারি ৮০০/৯০০ ৳, ১ম-৩য় ১২০০/১৫০০৳, পরামর্শ সাপেক্ষে সেক্রিফাইস করা হবে ইনশাআল্লাহ ।'},
-            {q:'অভিভাবক পোর্টাল কীভাবে ব্যবহার করব?', a:'উপরে অভিভাবক লগইনে আপনার সন্তানের ইউজার আইডি ও পাসওয়ার্ড দিন, তারপর সব তথ্য লাইভ দেখতে পাবেন । আর যদি ইউজার আইডি , পাসওয়ার্ড না পান তাহলে মাদ্রাসায় অফিস চলাকালিন সময়ে যোগাযোগ করুন'},
-            {q:'ছুটির দিন কীভাবে জানব?', a:'পোর্টালে মাসিক ক্যালেন্ডার সেকশনে সব ছুটি মার্ক করা থাকে। এবং মাদ্রাসার বেতন বাকি আছে এখানে সেগুলো দেওয়া রয়েছে'}
+            { q: 'ভর্তি এবং সেশন ফি কত?', a: 'শ্রেণি ভেদে ভর্তি এবং সেশন ফি ১,৫০০ থেকে ২,২০০ টাকা।' },
+            { q: 'মাসিক বেতন কত?', a: 'প্লে-নার্সারি ৮০০/৯০০ ৳, ১ম-৩য় ১২০০/১৫০০৳, পরামর্শ সাপেক্ষে সেক্রিফাইস করা হবে ইনশাআল্লাহ।' },
+            { q: 'অভিভাবক পোর্টাল কীভাবে ব্যবহার করব?', a: 'অভিভাবক লগইনে আপনার সন্তানের ইউজার আইডি ও পাসওয়ার্ড দিন, তারপর সব তথ্য লাইভ দেখতে পাবেন। আইডি বা পাসওয়ার্ড না পেলে অফিস চলাকালীন সময়ে যোগাযোগ করুন।' },
+            { q: 'ছুটির দিন কীভাবে জানব?', a: 'পোর্টালে মাসিক ক্যালেন্ডার সেকশনে সব ছুটি মার্ক করা থাকে এবং বকেয়া ফিও দেখা যায়।' }
         ];
-        const c = document.getElementById('faqList'); if(!c) return;
+        const c = document.getElementById('faqList');
+        if (!c) return;
         c.innerHTML = '';
-        faqs.forEach((f,i) => {
+        faqs.forEach((f, i) => {
             const div = document.createElement('div');
             div.className = 'bg-emerald-950/60 rounded-xl overflow-hidden';
             div.innerHTML = `
                 <button onclick="toggleFaq(${i})" class="w-full flex justify-between items-center p-3 text-left text-xs font-semibold text-gold-300 hover:bg-emerald-900/40">
                     <span><i class="fa-solid fa-circle-question mr-2 text-gold-400"></i>${f.q}</span>
-                    <i class="fa-solid fa-chevron-down text-[10px]" id="faq-icon-${i}"></i>
+                    <i class="fa-solid fa-chevron-down text-[10px] transition-transform" id="faq-icon-${i}"></i>
                 </button>
                 <div id="faq-ans-${i}" class="hidden px-3 pb-3 text-[11px] text-slate-300">${f.a}</div>`;
             c.appendChild(div);
@@ -1085,105 +1853,140 @@
     }
     function toggleFaq(i) {
         const a = document.getElementById(`faq-ans-${i}`), ic = document.getElementById(`faq-icon-${i}`);
-        if(!a) return;
+        if (!a) return;
         a.classList.toggle('hidden');
-        ic.style.transform = a.classList.contains('hidden') ? 'rotate(0)' : 'rotate(180deg)';
+        if (ic) ic.style.transform = a.classList.contains('hidden') ? 'rotate(0)' : 'rotate(180deg)';
     }
 
+    // Section Switcher
     function showSection(sectionId) {
         startLoading();
-        ['publicView','loginSection','complaintSection','guardianDashboard','adminDashboard','admissionSection'].forEach(id => {
-            const el = document.getElementById(id); if(el) el.classList.add('hidden');
+        ['publicView', 'loginSection', 'complaintSection', 'guardianDashboard', 'adminDashboard', 'admissionSection'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
         });
         const target = document.getElementById(sectionId);
         if (target) {
             target.classList.remove('hidden');
-            window.scrollTo({ top:0, behavior:'smooth' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             target.classList.remove('tab-content');
             void target.offsetWidth;
             target.classList.add('tab-content');
         }
+        if (sectionId === 'publicView') setActiveDock('home');
+        else if (sectionId === 'admissionSection') setActiveDock('admission');
+        else if (sectionId === 'loginSection' || sectionId === 'guardianDashboard' || sectionId === 'adminDashboard') setActiveDock('login');
+        else if (sectionId === 'complaintSection') setActiveDock('complaint');
+
         setTimeout(finishLoading, 350);
     }
 
-    function quickAdminDemo() {
-        document.getElementById('loginEmail').value = 'hmabusayedmisbah242@gmail.com';
-        document.getElementById('loginPassword').value = '123456';
-        showSection('loginSection');
-        showToast('অ্যাডমিন ডেমো — পাসওয়ার্ড: ******', 'warning');
-    }
-    function quickGuardianDemo() {
-        document.getElementById('loginEmail').value = 'Nur1';
-        document.getElementById('loginPassword').value = '123456';
-        showSection('loginSection');
-        showToast('অভিভাবক ডেমো — পাসওয়ার্ড: ******', 'warning');
-    }
+    // Authentication Handlers
     function handleLogin(e) {
         e.preventDefault();
+        if (!auth) return showToast('অথেনটিকেশন সেবা অনুপলব্ধ', 'error');
         startLoading();
         const inputVal = document.getElementById('loginEmail').value.trim();
         const pass = document.getElementById('loginPassword').value.trim();
         const errDiv = document.getElementById('loginError');
         const btn = document.getElementById('loginSubmitBtn');
-        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> লগইন হচ্ছে...'; btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> লগইন হচ্ছে...';
+        btn.disabled = true;
 
         let emailToUse = inputVal;
-        if (inputVal.toLowerCase().startsWith('nur')) emailToUse = inputVal.toLowerCase() + '@annoor.com';
+        if (!inputVal.includes('@') && inputVal.toLowerCase().startsWith('nur')) {
+            emailToUse = inputVal.toLowerCase() + '@annoor.com';
+        }
 
         auth.signInWithEmailAndPassword(emailToUse, pass)
-            .then(() => { errDiv.classList.add('hidden'); showToast('লগইন সফল!'); })
-            .catch(() => { errDiv.classList.remove('hidden'); showToast('ভুল আইডি/পাসওয়ার্ড', 'error'); })
-            .finally(() => { btn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1"></i> সাইন ইন'; btn.disabled = false; finishLoading(); });
+            .then(() => {
+                if (errDiv) errDiv.classList.add('hidden');
+                showToast('লগইন সফল হয়েছে!');
+            })
+            .catch(() => {
+                if (errDiv) errDiv.classList.remove('hidden');
+                showToast('ভুল আইডি বা পাসওয়ার্ড', 'error');
+            })
+            .finally(() => {
+                btn.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1"></i> লগইন';
+                btn.disabled = false;
+                finishLoading();
+            });
     }
+
     function forgotPassword() {
-        Swal.fire({ title:'পাসওয়ার্ড রিসেট', input:'email', inputLabel:'আপনার ইমেইল দিন', inputPlaceholder:'you@example.com',
-            showCancelButton:true, confirmButtonText:'পাঠান', cancelButtonText:'বাতিল', confirmButtonColor:'#047857'
+        if (!auth) return showToast('অথেনটিকেশন সেবা অনুপলব্ধ', 'error');
+        Swal.fire({
+            title: 'পাসওয়ার্ড রিসেট',
+            input: 'email',
+            inputLabel: 'আপনার ইমেইল দিন',
+            inputPlaceholder: 'you@example.com',
+            showCancelButton: true,
+            confirmButtonText: 'পাঠান',
+            cancelButtonText: 'বাতিল',
+            confirmButtonColor: '#047857'
         }).then(r => {
-            if(r.isConfirmed && r.value) {
+            if (r.isConfirmed && r.value) {
                 auth.sendPasswordResetEmail(r.value)
                     .then(() => showToast('রিসেট লিংক পাঠানো হয়েছে!'))
                     .catch(() => showToast('ইমেইল খুঁজে পাওয়া যায়নি', 'error'));
             }
         });
     }
+
     function logout() {
+        if (!auth) return;
         auth.signOut().then(() => {
-            currentUserRole = null; currentUserId = null;
+            currentUserRole = null;
+            currentUserId = null;
             document.getElementById('logoutBtn').classList.add('hidden');
             document.getElementById('roleBadge').classList.add('hidden');
-            showSection('publicView'); showToast('লগআউট সম্পন্ন');
+            updateDockLoginLabel();
+            showSection('publicView');
+            showToast('লগআউট সম্পন্ন');
         });
     }
+
     function setupNavAfterLogin() {
         const lo = document.getElementById('logoutBtn');
-        lo.classList.remove('hidden'); lo.style.display = 'flex';
+        lo.classList.remove('hidden');
+        lo.style.display = 'flex';
         const b = document.getElementById('roleBadge');
         b.classList.remove('hidden');
         b.innerText = currentUserRole === 'admin' ? 'অ্যাডমিন' : 'অভিভাবক (' + currentUserId + ')';
+        updateDockLoginLabel();
     }
 
+    // Notifications
     function toggleNotifications() {
         const d = document.getElementById('notifDropdown');
-        d.classList.toggle('hidden');
+        if (d) d.classList.toggle('hidden');
     }
     function pushNotification(msg) {
-        database.ref('notifications').push({ msg, ts: Date.now() });
+        if (!database) return;
+        database.ref('notifications').push({ msg, ts: Date.now() }).catch(() => {});
     }
-    database.ref('notifications').limitToLast(10).on('value', snaps => {
-        const list = document.getElementById('notifList');
-        if(!list) return;
-        const data = snaps.val() || {};
-        const entries = Object.values(data).reverse();
-        const badge = document.getElementById('notifBadge');
-        if(entries.length === 0) {
-            list.innerHTML = '<p class="text-center py-2 text-slate-500">কোনো নোটিফিকেশন নেই</p>';
-            if(badge) badge.classList.add('hidden');
-            return;
-        }
-        badge.classList.remove('hidden'); badge.innerText = entries.length;
-        list.innerHTML = entries.map(n => `<div class="p-2 bg-emerald-900/60 rounded-lg border border-emerald-800">${n.msg}</div>`).join('');
-    });
+    function listenNotifications() {
+        database.ref('notifications').limitToLast(10).on('value', snaps => {
+            const list = document.getElementById('notifList');
+            if (!list) return;
+            const data = snaps.val() || {};
+            const entries = Object.values(data).reverse();
+            const badge = document.getElementById('notifBadge');
+            if (entries.length === 0) {
+                list.innerHTML = '<p class="text-center py-2 text-slate-500">কোনো নোটিফিকেশন নেই</p>';
+                if (badge) badge.classList.add('hidden');
+                return;
+            }
+            if (badge) {
+                badge.classList.remove('hidden');
+                badge.innerText = entries.length;
+            }
+            list.innerHTML = entries.map(n => `<div class="p-2 bg-emerald-900/60 rounded-lg border border-emerald-800">${n.msg}</div>`).join('');
+        });
+    }
 
+    // Calendar
     function loadCalendarDataFromFirebase() {
         database.ref('calendarStatus').on('value', snap => {
             adminCalendarData = snap.val() || {};
@@ -1194,15 +1997,16 @@
         const monthEl = document.getElementById('calendarMonthSelect');
         const yearEl = document.getElementById('calendarYearSelect');
         const grid = document.getElementById('calendarDaysGrid');
-        if(!monthEl || !yearEl || !grid) return;
-        const month = parseInt(monthEl.value), year = parseInt(yearEl.value);
+        if (!monthEl || !yearEl || !grid) return;
+        const month = parseInt(monthEl.value, 10);
+        const year = parseInt(yearEl.value, 10);
         grid.innerHTML = '';
         const firstDay = new Date(year, month, 1).getDay();
-        const totalDays = new Date(year, month+1, 0).getDate();
-        for (let i=0; i<firstDay; i++) grid.appendChild(document.createElement('div'));
-        for (let day=1; day<=totalDays; day++) {
+        const totalDays = new Date(year, month + 1, 0).getDate();
+        for (let i = 0; i < firstDay; i++) grid.appendChild(document.createElement('div'));
+        for (let day = 1; day <= totalDays; day++) {
             const div = document.createElement('div');
-            const dateKey = `${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+            const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
             div.className = "h-9 flex items-center justify-center rounded-xl text-xs font-bold border border-emerald-700/50 bg-emerald-950/60 text-slate-200 shadow-sm";
             div.innerText = day;
             if (adminCalendarData[dateKey] === 'holiday') div.className = "h-9 flex items-center justify-center rounded-xl text-xs font-bold bg-red-600 text-white shadow-md";
@@ -1211,13 +2015,14 @@
         }
     }
     function saveAdminCalendarDate() {
+        if (!database) return;
         const dv = document.getElementById('adminCalDate').value;
         const sv = document.getElementById('adminCalStatus').value;
-        if(!dv) return showToast('তারিখ নির্বাচন করুন', 'warning');
-        database.ref('calendarStatus/'+dv).set(sv).then(() => showToast('ক্যালেন্ডার আপডেটড'));
+        if (!dv) return showToast('তারিখ নির্বাচন করুন', 'warning');
+        database.ref('calendarStatus/' + dv).set(sv).then(() => showToast('ক্যালেন্ডার আপডেট হয়েছে'));
     }
 
-    // ==================== Students (Serial Roster + Public/Hide + Delete) ====================
+    // Students Management & Live Sync
     function listenStudentList() {
         database.ref('students').on('value', snap => {
             const data = snap.val() || {};
@@ -1237,17 +2042,17 @@
                     entries.forEach(([key, s], index) => {
                         const serial = index + 1;
                         const isPublic = Boolean(s.isPublic);
-                        const classText = s.classDetails || [s.className, s.roll ? `Roll: ${s.roll}` : ''].filter(Boolean).join(' | ');
-                        const bloodText = s.bloodGroup ? s.bloodGroup : 'Not set (Optional)';
+                        const classText = s.classDetails || [s.className, s.roll ? `রোল: ${s.roll}` : ''].filter(Boolean).join(' | ');
+                        const bloodText = s.bloodGroup ? s.bloodGroup : 'উল্লেখ নেই';
                         const avatarHtml = s.photo
-                            ? `<img src="${s.photo}" alt="${s.name||key}" class="w-14 h-14 rounded-xl border border-gold-400 object-cover flex-shrink-0" onerror="this.style.display='none'">`
+                            ? `<img src="${s.photo}" alt="${s.name || key}" class="w-14 h-14 rounded-xl border border-gold-400 object-cover flex-shrink-0" onerror="this.style.display='none'">`
                             : `<div class="w-14 h-14 rounded-xl border border-gold-400/50 bg-emerald-900 flex items-center justify-center text-gold-300 text-lg font-bold flex-shrink-0">${serial}</div>`;
 
                         const item = document.createElement('div');
                         item.className = 'student-item p-3 bg-emerald-950/85 border border-emerald-700/70 rounded-2xl space-y-2 shadow';
                         item.setAttribute(
                             'data-keywords',
-                            `${serial} ${key} ${s.name||''} ${s.fatherName||''} ${s.motherName||''} ${s.bloodGroup||''} ${s.address||''} ${classText}`.toLowerCase()
+                            `${serial} ${key} ${s.name || ''} ${s.fatherName || ''} ${s.motherName || ''} ${s.bloodGroup || ''} ${s.address || ''} ${classText}`.toLowerCase()
                         );
                         item.innerHTML = `
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1256,13 +2061,13 @@
                                     ${avatarHtml}
                                     <div class="space-y-0.5">
                                         <div class="flex flex-wrap items-center gap-2">
-                                            <span class="font-bold text-amber-300 text-sm">${s.name || 'No Name'}</span>
-                                            <span class="text-[10px] font-mono bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded border border-emerald-700">ID: ${key}</span>
-                                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${isPublic ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-700/60 text-slate-300 border border-slate-600'}">${isPublic ? '🌐 Public' : '🙈 Hidden'}</span>
+                                            <span class="font-bold text-amber-300 text-sm">${s.name || 'নাম নেই'}</span>
+                                            <span class="text-[10px] font-mono bg-emerald-900 text-emerald-200 px-2 py-0.5 rounded border border-emerald-700">আইডি: ${key}</span>
+                                            <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${isPublic ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-700/60 text-slate-300 border border-slate-600'}">${isPublic ? 'পাবলিক' : 'হাইড'}</span>
                                         </div>
-                                        <p class="text-[11px] text-slate-200"><b>Father:</b> ${s.fatherName || '—'} &nbsp;|&nbsp; <b>Mother:</b> ${s.motherName || '—'}</p>
-                                        <p class="text-[11px] text-slate-300"><b>Class / Roll:</b> ${classText || '—'} &nbsp;|&nbsp; <b>Blood Group:</b> <span class="text-gold-300">${bloodText}</span></p>
-                                        <p class="text-[11px] text-emerald-200"><b>Address:</b> ${s.address || '—'} ${s.phone ? `| <b>Phone:</b> ${s.phone}` : ''}</p>
+                                        <p class="text-[11px] text-slate-200"><b>পিতা:</b> ${s.fatherName || '—'} &nbsp;|&nbsp; <b>মাতা:</b> ${s.motherName || '—'}</p>
+                                        <p class="text-[11px] text-slate-300"><b>শ্রেণি / রোল:</b> ${classText || '—'} &nbsp;|&nbsp; <b>রক্ত:</b> <span class="text-gold-300">${bloodText}</span></p>
+                                        <p class="text-[11px] text-emerald-200"><b>ঠিকানা:</b> ${s.address || '—'} ${s.phone ? `| <b>ফোন:</b> ${s.phone}` : ''}</p>
                                     </div>
                                 </div>
                                 <div class="flex sm:flex-col gap-1.5 justify-end flex-shrink-0">
@@ -1284,14 +2089,15 @@
 
             renderPublicStudents(entries);
 
-            ['targetStudentId','resStudentSelect','feeStudentSelect'].forEach(id => {
+            ['targetStudentId', 'resStudentSelect', 'feeStudentSelect'].forEach(id => {
                 const sel = document.getElementById(id);
                 if (!sel) return;
                 const cur = sel.value;
                 sel.innerHTML = '';
                 keys.forEach(k => {
                     const o = document.createElement('option');
-                    o.value = k; o.innerText = `${k} - ${data[k].name||''}`;
+                    o.value = k;
+                    o.innerText = `${k} - ${data[k].name || ''}`;
                     sel.appendChild(o);
                 });
                 if (cur && keys.includes(cur)) sel.value = cur;
@@ -1301,6 +2107,9 @@
             if (document.getElementById('admStatStudents')) document.getElementById('admStatStudents').innerText = keys.length;
             renderOverviewCharts();
             renderAdminDueList();
+            renderRecentResultsFromCache();
+            renderRecentFeesFromCache();
+            filterStudents();
         });
     }
 
@@ -1316,29 +2125,31 @@
         }
         sec.classList.remove('hidden');
         grid.innerHTML = pubList.map(([key, s], idx) => {
-            const classText = s.classDetails || [s.className, s.roll ? `Roll: ${s.roll}` : ''].filter(Boolean).join(' | ');
+            const classText = s.classDetails || [s.className, s.roll ? `রোল: ${s.roll}` : ''].filter(Boolean).join(' | ');
             return `
-                <div class="p-3.5 bg-emerald-950/75 border border-gold-500/25 rounded-2xl flex items-start gap-3">
-                    ${s.photo ? `<img src="${s.photo}" alt="${s.name||key}" class="w-12 h-12 rounded-xl border border-gold-400 object-cover flex-shrink-0" onerror="this.style.display='none'">` : `<div class="w-12 h-12 rounded-xl bg-emerald-900 border border-gold-400/40 flex items-center justify-center text-gold-300 font-bold flex-shrink-0">#${idx+1}</div>`}
+                <div class="p-3.5 bg-emerald-950/75 border border-gold-500/25 rounded-2xl flex items-start gap-3 stat-card">
+                    ${s.photo ? `<img src="${s.photo}" alt="${s.name || key}" class="w-12 h-12 rounded-xl border border-gold-400 object-cover flex-shrink-0" onerror="this.style.display='none'">` : `<div class="w-12 h-12 rounded-xl bg-emerald-900 border border-gold-400/40 flex items-center justify-center text-gold-300 font-bold flex-shrink-0">#${idx + 1}</div>`}
                     <div class="space-y-0.5 min-w-0">
                         <p class="font-bold text-amber-300 truncate">${s.name || key}</p>
                         <p class="text-[11px] text-emerald-200">${classText || '—'}</p>
-                        <p class="text-[10px] text-slate-300">Father: ${s.fatherName || '—'}</p>
-                        <p class="text-[10px] text-slate-300">Mother: ${s.motherName || '—'}</p>
-                        ${s.bloodGroup ? `<p class="text-[10px] text-gold-300">Blood Group: ${s.bloodGroup}</p>` : ''}
-                        <p class="text-[10px] text-slate-400 truncate">Address: ${s.address || '—'}</p>
+                        <p class="text-[10px] text-slate-300">পিতা: ${s.fatherName || '—'}</p>
+                        <p class="text-[10px] text-slate-300">মাতা: ${s.motherName || '—'}</p>
+                        ${s.bloodGroup ? `<p class="text-[10px] text-gold-300">রক্তের গ্রুপ: ${s.bloodGroup}</p>` : ''}
+                        <p class="text-[10px] text-slate-400 truncate">ঠিকানা: ${s.address || '—'}</p>
                     </div>
                 </div>`;
         }).join('');
     }
 
     function toggleStudentVisibility(sid, nextPublic) {
+        if (!database) return;
         database.ref('students/' + sid).update({ isPublic: Boolean(nextPublic) })
             .then(() => showToast(nextPublic ? `${sid} পাবলিক করা হয়েছে` : `${sid} হাইড করা হয়েছে`))
             .catch(() => showToast('আপডেট করা যায়নি', 'error'));
     }
 
     function addNewStudent() {
+        if (!database) return;
         const id = document.getElementById('addStudentId').value.trim();
         const name = document.getElementById('addStudentName').value.trim();
         const fatherName = document.getElementById('addStudentFatherName').value.trim();
@@ -1354,8 +2165,8 @@
         if (!id || !name) return showToast('আইডি ও নাম দিন', 'warning');
 
         const classDetails = [
-            className ? `Class: ${className}` : 'Class: 1',
-            roll ? `Roll: ${roll}` : ''
+            className ? `শ্রেণি: ${className}` : 'শ্রেণি: ১ম',
+            roll ? `রোল: ${roll}` : ''
         ].filter(Boolean).join(' | ');
 
         startLoading();
@@ -1364,10 +2175,10 @@
             fatherName: fatherName || '',
             motherName: motherName || '',
             bloodGroup: bloodGroup || '',
-            className: className || '1',
+            className: className || '১ম',
             roll: roll || '',
             classDetails,
-            address: addr || 'Dinajpur',
+            address: addr || 'দিনাজপুর',
             phone: phone || '',
             photo: photo || '',
             isPublic,
@@ -1378,8 +2189,8 @@
             finishLoading();
             showToast('নতুন ছাত্র যুক্ত হয়েছে ✅');
             [
-                'addStudentId','addStudentName','addStudentFatherName','addStudentMotherName',
-                'addStudentClass','addStudentRoll','addStudentAddress','addStudentPhone','addStudentPhotoUrl'
+                'addStudentId', 'addStudentName', 'addStudentFatherName', 'addStudentMotherName',
+                'addStudentClass', 'addStudentRoll', 'addStudentAddress', 'addStudentPhone', 'addStudentPhotoUrl'
             ].forEach(x => { const e = document.getElementById(x); if (e) e.value = ''; });
             const bgEl = document.getElementById('addStudentBloodGroup'); if (bgEl) bgEl.value = '';
             const pubEl = document.getElementById('addStudentIsPublic'); if (pubEl) pubEl.checked = false;
@@ -1388,28 +2199,30 @@
     }
 
     async function deleteStudent(sid) {
+        if (!database) return;
         if (await swalConfirm('ডিলিট?', `${sid} কে স্থায়ীভাবে মুছে ফেলবেন?`)) {
             database.ref('students/' + sid).remove().then(() => showToast('ছাত্র মুছে ফেলা হয়েছে'));
         }
     }
 
     function updateStudentData() {
+        if (!database) return;
         const tid = document.getElementById('targetStudentId').value;
         if (!tid) return showToast('শিক্ষার্থী নির্বাচন করুন', 'warning');
         const obj = {
             attendance: document.getElementById('setAttendance').value,
             feeStatus: document.getElementById('setFeeStatus').value,
         };
-        const n = document.getElementById('setStudentNameInput').value.trim(); if(n) obj.name = n;
-        const d = document.getElementById('setDueAmount').value; if(d) obj.dueAmount = +d;
-        const p = document.getElementById('setStudentPhoto').value.trim(); if(p) obj.photo = p;
-        database.ref('students/'+tid).update(obj).then(() => showToast(tid+' আপডেট সম্পন্ন'));
+        const n = document.getElementById('setStudentNameInput').value.trim(); if (n) obj.name = n;
+        const d = document.getElementById('setDueAmount').value; if (d !== '') obj.dueAmount = +d;
+        const p = document.getElementById('setStudentPhoto').value.trim(); if (p) obj.photo = p;
+        database.ref('students/' + tid).update(obj).then(() => showToast(tid + ' আপডেট সম্পন্ন'));
     }
 
-    // ==================== ID Card Preview & Print ====================
+    // Student ID Card Preview & Print
     function buildIdCardHtml(studentId) {
         const s = allStudentsCache[studentId] || {};
-        const classInfo = s.classDetails || [s.className, s.roll ? `Roll: ${s.roll}` : ''].filter(Boolean).join(' | ');
+        const classInfo = s.classDetails || [s.className, s.roll ? `রোল: ${s.roll}` : ''].filter(Boolean).join(' | ');
         return `
             <div style="width:350px;min-height:220px;background:linear-gradient(135deg,#064e3b,#022c22);color:#fff;border-radius:16px;border:2px solid #fbbf24;padding:14px 16px;box-sizing:border-box;margin:0 auto;font-family:'Hind Siliguri',sans-serif;position:relative;">
                 <div style="font-size:11px;color:#fbbf24;text-align:center;border-bottom:1px solid rgba(251,191,36,0.5);padding-bottom:6px;margin-bottom:10px;font-weight:bold;">আন-নূর ইন্টারন্যাশনাল মাদ্রাসা</div>
@@ -1418,9 +2231,9 @@
                     <div style="flex:1;line-height:1.45;">
                         <div style="font-size:15px;font-weight:bold;color:#fde047;">${s.name || studentId}</div>
                         <div style="font-size:10px;color:#d1fae5;">${classInfo || ''}</div>
-                        <div style="font-size:10px;color:#d1fae5;">ID: <b>${studentId}</b>${s.bloodGroup ? ` | Blood: <b>${s.bloodGroup}</b>` : ''}</div>
-                        ${s.fatherName ? `<div style="font-size:10px;color:#e2e8f0;">Father: ${s.fatherName}</div>` : ''}
-                        ${s.motherName ? `<div style="font-size:10px;color:#e2e8f0;">Mother: ${s.motherName}</div>` : ''}
+                        <div style="font-size:10px;color:#d1fae5;">আইডি: <b>${studentId}</b>${s.bloodGroup ? ` | রক্ত: <b>${s.bloodGroup}</b>` : ''}</div>
+                        ${s.fatherName ? `<div style="font-size:10px;color:#e2e8f0;">পিতা: ${s.fatherName}</div>` : ''}
+                        ${s.motherName ? `<div style="font-size:10px;color:#e2e8f0;">মাতা: ${s.motherName}</div>` : ''}
                     </div>
                 </div>
                 <div style="margin-top:10px;padding-top:6px;border-top:1px dashed rgba(251,191,36,0.35);display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#cbd5e1;">
@@ -1448,15 +2261,18 @@
     function printIdCardFor(studentId) {
         const s = allStudentsCache[studentId] || {};
         const w = window.open('', '_blank', 'width=460,height=600');
+        if (!w) return showToast('পপ-আপ ব্লক করা আছে, অনুগ্রহ করে অনুমতি দিন', 'warning');
         w.document.write(`<html><head><title>ID Card - ${s.name || studentId}</title>
             <style>body{font-family:'Hind Siliguri',sans-serif;margin:0;padding:24px;background:#f0fdf4;}</style>
             </head><body>${buildIdCardHtml(studentId)}</body></html>`);
-        w.document.close(); w.focus();
+        w.document.close();
+        w.focus();
         setTimeout(() => w.print(), 400);
     }
 
-    // ==================== Teachers ====================
+    // Teachers
     function addNewTeacher() {
+        if (!database) return;
         const name = document.getElementById('teacherName').value.trim();
         if (!name) return showToast('শিক্ষকের নাম দিন', 'warning');
         database.ref('teachers').push({
@@ -1465,8 +2281,9 @@
             phone: document.getElementById('teacherPhone').value.trim(),
             designation: document.getElementById('teacherDesignation').value.trim()
         }).then(() => {
-            showToast('শিক্ষক যুক্ত'); pushNotification(`শিক্ষক যুক্ত: ${name}`);
-            ['teacherName','teacherSubject','teacherPhone','teacherDesignation'].forEach(x=>{const e=document.getElementById(x);if(e)e.value='';});
+            showToast('শিক্ষক যুক্ত');
+            pushNotification(`শিক্ষক যুক্ত: ${name}`);
+            ['teacherName', 'teacherSubject', 'teacherPhone', 'teacherDesignation'].forEach(x => { const e = document.getElementById(x); if (e) e.value = ''; });
         });
     }
     function listenTeachers() {
@@ -1476,24 +2293,26 @@
             if (document.getElementById('statTeachers')) document.getElementById('statTeachers').innerText = count;
             if (document.getElementById('admStatTeachers')) document.getElementById('admStatTeachers').innerText = count;
             const list = document.getElementById('teacherList');
-            if(!list) return;
+            if (!list) return;
             list.innerHTML = '';
             if (count === 0) { list.innerHTML = '<p class="text-slate-400 text-center py-2">কোনো শিক্ষক নেই</p>'; return; }
-            Object.entries(data).forEach(([k,t]) => {
+            Object.entries(data).forEach(([k, t]) => {
                 const item = document.createElement('div');
                 item.className = 'flex justify-between items-center p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl';
-                item.innerHTML = `<div><b class="text-amber-300">${t.name}</b> <span class="text-slate-400">(${t.designation||t.subject||''})</span><br><span class="text-[10px]">${t.phone||''}</span></div>
+                item.innerHTML = `<div><b class="text-amber-300">${t.name}</b> <span class="text-slate-400">(${t.designation || t.subject || ''})</span><br><span class="text-[10px]">${t.phone || ''}</span></div>
                     <button onclick="deleteTeacher('${k}')" class="bg-red-600 text-white text-[10px] px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>`;
                 list.appendChild(item);
             });
         });
     }
     async function deleteTeacher(id) {
-        if (await swalConfirm('ডিলিট?', 'শিক্ষককে মুছে ফেলবেন?')) database.ref('teachers/'+id).remove();
+        if (!database) return;
+        if (await swalConfirm('ডিলিট?', 'শিক্ষককে মুছে ফেলবেন?')) database.ref('teachers/' + id).remove();
     }
 
-    // ==================== Results ====================
+    // Results
     function saveExamResult() {
+        if (!database) return;
         const sid = document.getElementById('resStudentSelect').value;
         const exam = document.getElementById('resExamType').value;
         const sub = document.getElementById('resSubject').value.trim();
@@ -1501,84 +2320,80 @@
         const total = document.getElementById('resTotal').value;
         const date = document.getElementById('resDate').value;
         if (!sid || !sub || !grade) return showToast('সব তথ্য দিন', 'warning');
-        database.ref(`students/${sid}/results`).push({ exam, subject: sub, grade, total: total||'', date: date || new Date().toLocaleDateString('bn-BD'), ts: Date.now() })
-            .then(() => {
-                showToast('রেজাল্ট সেভ');
-                ['resSubject','resGrade','resTotal','resDate'].forEach(x=>{const e=document.getElementById(x);if(e)e.value='';});
-                loadRecentResults();
-            });
+        database.ref(`students/${sid}/results`).push({
+            exam, subject: sub, grade, total: total || '', date: date || new Date().toLocaleDateString('bn-BD'), ts: Date.now()
+        }).then(() => {
+            showToast('রেজাল্ট সেভ হয়েছে');
+            ['resSubject', 'resGrade', 'resTotal', 'resDate'].forEach(x => { const e = document.getElementById(x); if (e) e.value = ''; });
+        });
     }
-    function loadRecentResults() {
+    function renderRecentResultsFromCache() {
         const container = document.getElementById('recentResultsList');
         if (!container) return;
+        let rows = [];
+        Object.entries(allStudentsCache).forEach(([sid, s]) => {
+            if (s && s.results) Object.entries(s.results).forEach(([rid, r]) => {
+                rows.push({ sid, sname: s.name || sid, ...r, rid });
+            });
+        });
+        rows.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        rows = rows.slice(0, 15);
         container.innerHTML = '';
-        database.ref('students').once('value').then(snap => {
-            const data = snap.val() || {};
-            let rows = [];
-            Object.entries(data).forEach(([sid, s]) => {
-                if (s.results) Object.entries(s.results).forEach(([rid, r]) => {
-                    rows.push({ sid, sname: s.name || sid, ...r, rid });
-                });
-            });
-            rows.sort((a,b) => (b.ts||0) - (a.ts||0));
-            rows = rows.slice(0, 15);
-            if (rows.length === 0) { container.innerHTML = '<p class="text-slate-400 text-center py-2">কোনো রেজাল্ট নেই</p>'; return; }
-            rows.forEach(r => {
-                const div = document.createElement('div');
-                div.className = 'flex justify-between items-center p-2 bg-emerald-950/60 border border-emerald-700 rounded-lg';
-                div.innerHTML = `<div><b class="text-amber-300">${r.sname}</b> <span class="text-slate-400">(${r.exam||''})</span><br><span class="text-[10px]">${r.subject}: ${r.grade}</span></div>
-                    <button onclick="deleteResult('${r.sid}','${r.rid}')" class="text-red-400 text-[10px]"><i class="fa-solid fa-trash"></i></button>`;
-                container.appendChild(div);
-            });
+        if (rows.length === 0) { container.innerHTML = '<p class="text-slate-400 text-center py-2">কোনো রেজাল্ট নেই</p>'; return; }
+        rows.forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'flex justify-between items-center p-2 bg-emerald-950/60 border border-emerald-700 rounded-lg';
+            div.innerHTML = `<div><b class="text-amber-300">${r.sname}</b> <span class="text-slate-400">(${r.exam || ''})</span><br><span class="text-[10px]">${r.subject}: ${r.grade}</span></div>
+                <button onclick="deleteResult('${r.sid}','${r.rid}')" class="text-red-400 text-[10px]"><i class="fa-solid fa-trash"></i></button>`;
+            container.appendChild(div);
         });
     }
     async function deleteResult(sid, rid) {
+        if (!database) return;
         if (await swalConfirm('মুছবেন?', 'রেজাল্ট এন্ট্রি?')) database.ref(`students/${sid}/results/${rid}`).remove();
     }
 
-    // ==================== Fees ====================
+    // Fees
     function collectFee() {
+        if (!database) return;
         const sid = document.getElementById('feeStudentSelect').value;
         const amt = +document.getElementById('feeAmount').value;
         const month = document.getElementById('feeMonth').value;
         const method = document.getElementById('feeMethod').value;
-        if (!sid || !amt) return showToast('সব তথ্য দিন', 'warning');
+        if (!sid || !amt || amt <= 0) return showToast('সঠিক তথ্য দিন', 'warning');
         const fee = { amount: amt, month, method, date: new Date().toLocaleDateString('bn-BD'), ts: Date.now() };
         database.ref(`students/${sid}/fees`).push(fee).then(() => {
             const s = allStudentsCache[sid] || {};
-            const newDue = Math.max(0, (s.dueAmount||0) - amt);
+            const newDue = Math.max(0, (Number(s.dueAmount) || 0) - amt);
             database.ref(`students/${sid}`).update({ dueAmount: newDue, feeStatus: newDue > 0 ? 'বাকি আছে' : 'পরিশোধিত' });
             showToast('ফি কালেক্ট সম্পন্ন');
             const amtEl = document.getElementById('feeAmount'); if (amtEl) amtEl.value = '';
-            loadRecentFees();
             pushNotification(`ফি জমা: ${sid} - ${amt}৳`);
         });
     }
-    function loadRecentFees() {
+    function renderRecentFeesFromCache() {
         const container = document.getElementById('recentFeesList');
         if (!container) return;
+        let rows = [];
+        Object.entries(allStudentsCache).forEach(([sid, s]) => {
+            if (s && s.fees) Object.entries(s.fees).forEach(([fid, f]) => rows.push({ sid, sname: s.name || sid, ...f, fid }));
+        });
+        rows.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        rows = rows.slice(0, 15);
         container.innerHTML = '';
-        database.ref('students').once('value').then(snap => {
-            const data = snap.val() || {};
-            let rows = [];
-            Object.entries(data).forEach(([sid, s]) => {
-                if (s.fees) Object.entries(s.fees).forEach(([fid, f]) => rows.push({ sid, sname: s.name || sid, ...f, fid }));
-            });
-            rows.sort((a,b) => (b.ts||0) - (a.ts||0));
-            rows = rows.slice(0, 15);
-            if (!rows.length) { container.innerHTML = '<p class="text-slate-400 text-center py-2">কোনো ফি নেই</p>'; return; }
-            rows.forEach(r => {
-                const div = document.createElement('div');
-                div.className = 'flex justify-between items-center p-2 bg-emerald-950/60 border border-emerald-700 rounded-lg';
-                div.innerHTML = `<div><b class="text-amber-300">${r.sname}</b> - ${r.amount}৳<br><span class="text-[10px]">${r.month} • ${r.method} • ${r.date}</span></div>`;
-                container.appendChild(div);
-            });
+        if (!rows.length) { container.innerHTML = '<p class="text-slate-400 text-center py-2">কোনো ফি নেই</p>'; return; }
+        rows.forEach(r => {
+            const div = document.createElement('div');
+            div.className = 'flex justify-between items-center p-2 bg-emerald-950/60 border border-emerald-700 rounded-lg';
+            div.innerHTML = `<div><b class="text-amber-300">${r.sname}</b> - ${r.amount}৳<br><span class="text-[10px]">${r.month} • ${r.method} • ${r.date}</span></div>`;
+            container.appendChild(div);
         });
     }
 
-    // ==================== Complaints ====================
+    // Complaints & Account Requests
     function submitComplaint(e) {
         e.preventDefault();
+        if (!database) return showToast('ডাটাবেস সংযোগ নেই', 'error');
         startLoading();
         const name = document.getElementById('complaintName').value.trim();
         const phone = document.getElementById('complaintPhone').value.trim();
@@ -1586,17 +2401,18 @@
         const details = document.getElementById('complaintDetails').value.trim();
         if (!name || !phone || !details) { finishLoading(); return showToast('সব তথ্য দিন', 'warning'); }
         database.ref('complaints').push({
-            name, phone, type, details, status:'pending',
-            timestamp: new Date().toLocaleString('bn-BD', { timeZone:'Asia/Dhaka' })
+            name, phone, type, details, status: 'pending',
+            timestamp: new Date().toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' })
         }).then(() => {
             finishLoading();
             showToast('অভিযোগ জমা হয়েছে');
-            ['complaintName','complaintPhone','complaintDetails'].forEach(x=>{const e=document.getElementById(x);if(e)e.value='';});
+            ['complaintName', 'complaintPhone', 'complaintDetails'].forEach(x => { const e = document.getElementById(x); if (e) e.value = ''; });
             pushNotification(`নতুন অভিযোগ: ${name}`);
             showSection('publicView');
         }).catch(() => { finishLoading(); showToast('সমস্যা', 'error'); });
     }
     function fetchComplaintsForAdmin() {
+        if (!database) return;
         database.ref('complaints').on('value', snap => {
             const data = snap.val() || {};
             const container = document.getElementById('adminComplaintsList');
@@ -1613,7 +2429,7 @@
                     <div class="flex justify-between items-start gap-2">
                         <div class="flex flex-wrap items-center gap-1">
                             <p class="font-bold text-amber-300">${item.name}</p>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded ${item.status==='resolved'?'bg-green-500/20 text-green-300':'bg-amber-500/20 text-amber-300'}">${item.status==='resolved'?'সমাধান':'পেন্ডিং'}</span>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded ${item.status === 'resolved' ? 'bg-green-500/20 text-green-300' : 'bg-amber-500/20 text-amber-300'}">${item.status === 'resolved' ? 'সমাধান' : 'পেন্ডিং'}</span>
                             <span class="text-[10px] text-slate-400">(${item.phone})</span>
                         </div>
                         <button onclick="deleteComplaint('${k}')" class="text-red-400 text-xs"><i class="fa-solid fa-trash"></i></button>
@@ -1623,28 +2439,72 @@
                     <div class="flex gap-2">
                         <input type="text" placeholder="রিপ্লাই লিখুন..." id="reply_${k}" class="flex-grow p-1.5 text-[11px] rounded-lg bg-emerald-900 border border-emerald-700 text-white">
                         <button onclick="replyComplaint('${k}')" class="text-[10px] bg-gold-500 text-emerald-950 px-2 rounded-lg font-bold">রিপ্লাই</button>
-                        <button onclick="markComplaintResolved('${k}')" class="text-[10px] bg-green-600 text-white px-2 rounded-lg font-bold">Resolved</button>
+                        <button onclick="markComplaintResolved('${k}')" class="text-[10px] bg-green-600 text-white px-2 rounded-lg font-bold">সমাধান</button>
                     </div>
-                    <p class="text-[10px] text-slate-400 text-right">${item.timestamp}</p>`;
+                    <p class="text-[10px] text-slate-400 text-right">${item.timestamp || ''}</p>`;
                 container.appendChild(div);
             });
         });
     }
     async function deleteComplaint(id) {
-        if (await swalConfirm('মুছবেন?', 'এই অভিযোগটি?')) database.ref('complaints/'+id).remove();
+        if (!database) return;
+        if (await swalConfirm('মুছবেন?', 'এই অভিযোগটি?')) database.ref('complaints/' + id).remove();
     }
     function replyComplaint(id) {
-        const r = document.getElementById('reply_'+id).value.trim();
+        if (!database) return;
+        const r = document.getElementById('reply_' + id).value.trim();
         if (!r) return;
-        database.ref('complaints/'+id).update({ reply:r, status:'resolved' }).then(()=>showToast('রিপ্লাই পাঠানো'));
+        database.ref('complaints/' + id).update({ reply: r, status: 'resolved' }).then(() => showToast('রিপ্লাই পাঠানো হয়েছে'));
     }
     function markComplaintResolved(id) {
-        database.ref('complaints/'+id).update({ status:'resolved' }).then(()=>showToast('সমাধান চিহ্নিত'));
+        if (!database) return;
+        database.ref('complaints/' + id).update({ status: 'resolved' }).then(() => showToast('সমাধান চিহ্নিত করা হয়েছে'));
     }
 
-    // ==================== Admission ====================
+    function fetchSignupRequestsForAdmin() {
+        if (!database) return;
+        database.ref('accountRequests').on('value', snap => {
+            const data = snap.val() || {};
+            const container = document.getElementById('adminSignupRequestsList');
+            const badge = document.getElementById('signupReqCount');
+            const entries = Object.entries(data).reverse();
+            if (badge) badge.innerText = entries.length + 'টি';
+            if (!container) return;
+            container.innerHTML = '';
+            if (entries.length === 0) {
+                container.innerHTML = '<p class="text-slate-400 text-center py-3">কোনো অনুরোধ নেই।</p>';
+                return;
+            }
+            entries.forEach(([k, req]) => {
+                const div = document.createElement('div');
+                div.className = 'p-3 bg-emerald-950/80 border border-cyan-700/40 rounded-xl flex justify-between items-start gap-2';
+                div.innerHTML = `
+                    <div class="space-y-0.5">
+                        <p class="font-bold text-cyan-300">${req.name || 'নাম নেই'} <span class="text-[10px] px-1.5 py-0.5 rounded ${req.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${req.status === 'approved' ? 'অনুমোদিত' : 'পেন্ডিং'}</span></p>
+                        <p class="text-[11px] text-slate-200">যোগাযোগ: ${req.contact || '—'}</p>
+                        <p class="text-[10px] text-slate-400">${req.submittedAt || ''}</p>
+                    </div>
+                    <div class="flex gap-1.5 flex-shrink-0">
+                        <button onclick="approveSignupRequest('${k}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] px-2 py-1 rounded-lg font-bold">অনুমোদন</button>
+                        <button onclick="deleteSignupRequest('${k}')" class="bg-red-600 hover:bg-red-700 text-white text-[10px] px-2 py-1 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+                    </div>`;
+                container.appendChild(div);
+            });
+        });
+    }
+    function approveSignupRequest(id) {
+        if (!database) return;
+        database.ref('accountRequests/' + id).update({ status: 'approved' }).then(() => showToast('অনুরোধ অনুমোদিত ✅'));
+    }
+    async function deleteSignupRequest(id) {
+        if (!database) return;
+        if (await swalConfirm('মুছবেন?', 'এই অনুরোধটি মুছে ফেলবেন?')) database.ref('accountRequests/' + id).remove();
+    }
+
+    // Admission Form Submission
     function submitAdmission(e) {
         e.preventDefault();
+        if (!database) return showToast('ডাটাবেস সংযোগ নেই', 'error');
         startLoading();
         const data = {
             studentName: document.getElementById('admStudentName').value.trim(),
@@ -1672,7 +2532,7 @@
                 icon: 'success', confirmButtonText: 'ঠিক আছে', confirmButtonColor: '#047857'
             });
             pushNotification(`নতুন ভর্তি আবেদন: ${data.studentName}`);
-            ['admStudentName','admFatherName','admMotherName','admBirthDate','admPhone','admAddress','admNotes']
+            ['admStudentName', 'admFatherName', 'admMotherName', 'admBirthDate', 'admPhone', 'admAddress', 'admNotes']
                 .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
             showSection('publicView');
         }).catch(() => {
@@ -1681,18 +2541,20 @@
         });
     }
 
-    // ==================== Posts ====================
+    // Posts Feed & Admin Post Manager
     function addNewAdminPost() {
+        if (!database) return;
         const text = document.getElementById('adminPostText').value.trim();
         const media = document.getElementById('adminPostMedia').value.trim();
         const mediaType = document.getElementById('adminMediaType').value;
         if (!text && !media) return showToast('পোস্ট বিষয়বস্তু দিন', 'warning');
         database.ref('posts').push({
-            text, media, mediaType, likes:0,
-            timestamp: new Date().toLocaleString('bn-BD', { timeZone:'Asia/Dhaka' }), ts: Date.now()
+            text, media, mediaType, likes: 0,
+            timestamp: new Date().toLocaleString('bn-BD', { timeZone: 'Asia/Dhaka' }), ts: Date.now()
         }).then(() => {
-            showToast('পোস্ট পাবলিশ'); pushNotification('নতুন পোস্ট প্রকাশিত');
-            ['adminPostText','adminPostMedia'].forEach(x=>{const e=document.getElementById(x);if(e)e.value='';});
+            showToast('পোস্ট পাবলিশ হয়েছে');
+            pushNotification('নতুন পোস্ট প্রকাশিত');
+            ['adminPostText', 'adminPostMedia'].forEach(x => { const e = document.getElementById(x); if (e) e.value = ''; });
         });
     }
     function loadPublicPostsFeed() {
@@ -1710,12 +2572,13 @@
             entries.forEach(([pid, post]) => {
                 const div = document.createElement('div');
                 div.className = 'post-item p-4 bg-emerald-950/70 border border-emerald-700/60 rounded-2xl space-y-3 shadow-md';
-                div.setAttribute('data-keywords', (post.text||'').toLowerCase());
+                div.setAttribute('data-keywords', (post.text || '').toLowerCase());
                 let mediaHtml = '';
                 if (post.media) {
+                    const safeMediaUrl = post.mediaType === 'video' ? toEmbedUrl(post.media) : post.media;
                     mediaHtml = post.mediaType === 'video'
-                        ? `<iframe src="${post.media}" loading="lazy" class="w-full h-48 sm:h-64 rounded-xl border border-gold-500/30 mt-2" allowfullscreen></iframe>`
-                        : `<img src="${post.media}" loading="lazy" class="w-full max-h-72 object-cover rounded-xl border border-gold-500/30 mt-2" onerror="this.style.display='none'">`;
+                        ? `<iframe src="${safeMediaUrl}" loading="lazy" class="w-full h-48 sm:h-64 rounded-xl border border-gold-500/30 mt-2" allowfullscreen></iframe>`
+                        : `<img src="${safeMediaUrl}" loading="lazy" class="w-full max-h-72 object-cover rounded-xl border border-gold-500/30 mt-2" onerror="this.style.display='none'">`;
                 }
                 let comments = '';
                 if (post.comments) {
@@ -1726,12 +2589,12 @@
                 div.innerHTML = `
                     <div class="flex justify-between items-center text-xs border-b border-emerald-800 pb-2">
                         <span class="font-bold text-gold-400"><i class="fa-solid fa-user-shield"></i> অ্যাডমিন পোস্ট</span>
-                        <span class="text-[10px] text-slate-400">${post.timestamp||''}</span>
+                        <span class="text-[10px] text-slate-400">${post.timestamp || ''}</span>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${post.text||''}</p>
+                    <p class="text-xs sm:text-sm text-slate-100 leading-relaxed">${post.text || ''}</p>
                     ${mediaHtml}
                     <div class="flex items-center gap-4 pt-2 text-xs border-t border-emerald-800/60">
-                        <button onclick="likePost('${pid}', ${post.likes||0})" class="text-amber-300 hover:text-gold-400 font-semibold"><i class="fa-solid fa-heart text-red-500"></i> লাইক (${post.likes||0})</button>
+                        <button onclick="likePost('${pid}', ${post.likes || 0})" class="text-amber-300 hover:text-gold-400 font-semibold"><i class="fa-solid fa-heart text-red-500"></i> লাইক (${post.likes || 0})</button>
                         <button onclick="sharePost('${pid}')" class="text-blue-300 hover:text-blue-400 font-semibold"><i class="fa-solid fa-share-nodes"></i> শেয়ার</button>
                     </div>
                     <div class="space-y-1 pt-1">
@@ -1743,10 +2606,15 @@
                     </div>`;
                 container.appendChild(div);
             });
+            filterPosts();
         });
     }
-    function likePost(pid, cur) { database.ref(`posts/${pid}/likes`).set(cur+1); }
+    function likePost(pid, cur) {
+        if (!database) return;
+        database.ref(`posts/${pid}/likes`).set((Number(cur) || 0) + 1);
+    }
     function addComment(pid) {
+        if (!database) return;
         const inp = document.getElementById(`commentInput_${pid}`);
         const text = inp.value.trim(); if (!text) return;
         const user = currentUserRole === 'admin' ? 'অ্যাডমিন' : (currentUserId || 'ভিজিটর');
@@ -1758,13 +2626,14 @@
         const shareData = { title: 'আন-নূর ইন্টারন্যাশনাল মাদ্রাসা', text: p.text || '', url: location.href };
         if (navigator.share) {
             navigator.share(shareData).catch(() => {});
-        } else {
+        } else if (navigator.clipboard) {
             navigator.clipboard.writeText((p.text || '') + ' ' + location.href)
                 .then(() => showToast('লিংক কপি হয়েছে'))
                 .catch(() => showToast('কপি করা যায়নি', 'error'));
         }
     }
     function fetchAdminPostsForManagement() {
+        if (!database) return;
         database.ref('posts').on('value', snap => {
             const data = snap.val() || {};
             const c = document.getElementById('adminManagePostsList');
@@ -1775,17 +2644,18 @@
             entries.forEach(([k, item]) => {
                 const div = document.createElement('div');
                 div.className = 'p-2 bg-emerald-950 border border-emerald-700 rounded-xl flex justify-between items-center text-xs';
-                div.innerHTML = `<span class="truncate pr-2 text-white">${(item.text||'ছবি/ভিডিও').slice(0,60)}...</span>
+                div.innerHTML = `<span class="truncate pr-2 text-white">${(item.text || 'ছবি/ভিডিও').slice(0, 60)}...</span>
                     <button onclick="deleteAdminPost('${k}')" class="text-red-400 hover:text-red-300 px-2"><i class="fa-solid fa-trash"></i></button>`;
                 c.appendChild(div);
             });
         });
     }
     async function deleteAdminPost(id) {
-        if (await swalConfirm('ডিলিট?', 'পোস্টটি?')) database.ref('posts/'+id).remove();
+        if (!database) return;
+        if (await swalConfirm('ডিলিট?', 'পোস্টটি?')) database.ref('posts/' + id).remove();
     }
 
-    // ==================== Gallery ====================
+    // Gallery
     const ISLAMIC_GALLERY_DEFAULTS = [
         'https://images.unsplash.com/photo-1519817650390-64a93db51149?w=500&auto=format',
         'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?w=500&auto=format',
@@ -1814,7 +2684,7 @@
                     items.forEach(item => {
                         if (item.url.includes('youtube.com') || item.url.includes('youtu.be')) {
                             const iframe = document.createElement('iframe');
-                            iframe.src = item.url;
+                            iframe.src = toEmbedUrl(item.url);
                             iframe.loading = 'lazy';
                             iframe.className = 'w-full h-32 rounded-xl border border-gold-500/30';
                             iframe.allowFullscreen = true;
@@ -1846,22 +2716,25 @@
         });
     }
     function addGalleryItem() {
+        if (!database) return;
         const url = document.getElementById('adminGalleryUrl').value.trim();
         if (!url) return showToast('URL দিন', 'warning');
-        database.ref('gallery').push({ url }).then(() => { showToast('গ্যালারিতে যুক্ত'); document.getElementById('adminGalleryUrl').value = ''; });
+        database.ref('gallery').push({ url }).then(() => { showToast('গ্যালারিতে যুক্ত হয়েছে'); document.getElementById('adminGalleryUrl').value = ''; });
     }
     async function deleteGalleryItem(id) {
-        if (await swalConfirm('মুছবেন?', 'গ্যালারি আইটেম?')) database.ref('gallery/'+id).remove();
+        if (!database) return;
+        if (await swalConfirm('মুছবেন?', 'গ্যালারি আইটেম?')) database.ref('gallery/' + id).remove();
     }
 
-    // ==================== Events ====================
+    // Events
     function addEvent() {
+        if (!database) return;
         const title = document.getElementById('eventTitle').value.trim();
         const date = document.getElementById('eventDate').value;
         if (!title || !date) return showToast('সব তথ্য দিন', 'warning');
         database.ref('events').push({ title, date, ts: Date.now() }).then(() => {
-            showToast('ইভেন্ট যুক্ত');
-            ['eventTitle','eventDate'].forEach(x=>{const e=document.getElementById(x);if(e)e.value='';});
+            showToast('ইভেন্ট যুক্ত হয়েছে');
+            ['eventTitle', 'eventDate'].forEach(x => { const e = document.getElementById(x); if (e) e.value = ''; });
         });
     }
     function listenEvents() {
@@ -1872,17 +2745,17 @@
                 pub.innerHTML = '';
                 const entries = Object.entries(data);
                 if (!entries.length) pub.innerHTML = '<p class="text-xs text-slate-400 col-span-2 text-center py-2">কোনো ইভেন্ট নেই</p>';
-                entries.forEach(([k, e]) => {
+                entries.forEach(([, e]) => {
                     const div = document.createElement('div');
                     div.className = 'p-3 bg-emerald-950/70 rounded-xl border border-emerald-700 text-xs';
-                    div.innerHTML = `<p class="font-bold text-gold-300">${e.title}</p><p class="text-slate-300 mt-1">${e.date||''}</p>`;
+                    div.innerHTML = `<p class="font-bold text-gold-300">${e.title}</p><p class="text-slate-300 mt-1">${e.date || ''}</p>`;
                     pub.appendChild(div);
                 });
             }
             const adm = document.getElementById('adminEventsList');
             if (adm) {
                 adm.innerHTML = '';
-                Object.entries(data).forEach(([k,e]) => {
+                Object.entries(data).forEach(([k, e]) => {
                     const d = document.createElement('div');
                     d.className = 'flex justify-between p-2 bg-emerald-950/80 border border-emerald-700 rounded-lg';
                     d.innerHTML = `<span><b class="text-amber-300">${e.title}</b> — ${e.date}</span>
@@ -1893,22 +2766,25 @@
         });
     }
     async function deleteEvent(id) {
-        if (await swalConfirm('মুছবেন?', 'ইভেন্টটি?')) database.ref('events/'+id).remove();
+        if (!database) return;
+        if (await swalConfirm('মুছবেন?', 'ইভেন্টটি?')) database.ref('events/' + id).remove();
     }
 
-    // ==================== Notices ====================
+    // Notices
     function updateNoticeBar() {
+        if (!database) return;
         const t = document.getElementById('adminNoticeInput').value.trim();
         if (!t) return;
         database.ref('settings/notice').set(t).then(() => {
-            showToast('নোটিশ আপডেট');
+            showToast('নোটিশ আপডেট হয়েছে');
             document.getElementById('adminNoticeInput').value = '';
         });
     }
 
-    // ==================== Guardian Data ====================
+    // Guardian Portal Data
     function fetchStudentData(uid) {
-        database.ref('students/'+uid).on('value', snap => {
+        if (!database || !uid) return;
+        database.ref('students/' + uid).on('value', snap => {
             const data = snap.val();
             if (!data) {
                 showToast(`${uid} আইডিতে কোনো শিক্ষার্থী পাওয়া যায়নি`, 'error');
@@ -1921,12 +2797,12 @@
             document.getElementById('gDisplayId').innerText = uid;
             const parentsEl = document.getElementById('gGuardianParents');
             if (parentsEl) {
-                parentsEl.innerText = `Father: ${data.fatherName || '—'} | Mother: ${data.motherName || '—'}${data.bloodGroup ? ` | Blood: ${data.bloodGroup}` : ''}`;
+                parentsEl.innerText = `পিতা: ${data.fatherName || '—'} | মাতা: ${data.motherName || '—'}${data.bloodGroup ? ` | রক্ত: ${data.bloodGroup}` : ''}`;
             }
             document.getElementById('gAttendance').innerText = data.attendance || 'উপস্থিত';
             document.getElementById('gFeeStatus').innerText = data.feeStatus || 'পরিশোধিত';
             document.getElementById('gDueAmount').innerText = (data.dueAmount || 0) + ' ৳';
-            document.getElementById('gAddress').innerText = data.address || '০৭ নম্বর উপশহর, সদর , দিনাজপুর';
+            document.getElementById('gAddress').innerText = data.address || '৭ নং উপশহর, সদর, দিনাজপুর';
             if (data.photo) document.getElementById('gStudentPhoto').src = data.photo;
 
             const resContainer = document.getElementById('gResultsContainer');
@@ -1936,15 +2812,15 @@
                     Object.values(data.results).reverse().forEach(r => {
                         const div = document.createElement('div');
                         div.className = 'flex justify-between items-center py-2 border-b border-emerald-800/60';
-                        div.innerHTML = `<div><span class="text-slate-200 font-semibold">${r.subject}:</span>${r.exam?`<span class="text-[10px] text-slate-400 ml-1">(${r.exam})</span>`:''}<span class="text-[10px] text-slate-400 block">${r.date||''}</span></div>
+                        div.innerHTML = `<div><span class="text-slate-200 font-semibold">${r.subject}:</span>${r.exam ? `<span class="text-[10px] text-slate-400 ml-1">(${r.exam})</span>` : ''}<span class="text-[10px] text-slate-400 block">${r.date || ''}</span></div>
                             <span class="font-bold text-amber-300 bg-emerald-950 px-2.5 py-1 rounded-lg border border-gold-500/30">${r.grade}</span>`;
                         resContainer.appendChild(div);
                     });
                 } else {
                     resContainer.innerHTML = '<p class="text-slate-400 text-center py-2">রেজাল্ট নেই</p>';
                 }
-                const labels = Object.values(data.results||{}).map(r=>r.subject).slice(0, 6);
-                const values = Object.values(data.results||{}).map(r => parseFloat(r.grade) || (['এ+','A+'].includes(r.grade)?90:['এ','A'].includes(r.grade)?80:70)).slice(0,6);
+                const labels = Object.values(data.results || {}).map(r => r.subject).slice(0, 6);
+                const values = Object.values(data.results || {}).map(r => parseFloat(r.grade) || (['এ+', 'A+'].includes(r.grade) ? 90 : ['এ', 'A'].includes(r.grade) ? 80 : 70)).slice(0, 6);
                 setTimeout(() => renderGuardianChart(labels, values), 100);
             }
 
@@ -1955,7 +2831,7 @@
                     Object.values(data.fees).reverse().forEach(f => {
                         const div = document.createElement('div');
                         div.className = 'flex justify-between p-2 border-b border-emerald-800/60';
-                        div.innerHTML = `<span>${f.month} • ${f.method||''}</span><span class="text-emerald-300 font-bold">${f.amount}৳</span>`;
+                        div.innerHTML = `<span>${f.month} • ${f.method || ''}</span><span class="text-emerald-300 font-bold">${f.amount}৳</span>`;
                         feeC.appendChild(div);
                     });
                 } else {
@@ -1964,19 +2840,24 @@
             }
         });
     }
+
+    // Charts & Admin Summaries
     function renderGuardianChart(labels, values) {
         const ctx = document.getElementById('guardianProgressChart');
-        if (!ctx) return;
-        if (guardianProgressChartInstance) { try { guardianProgressChartInstance.destroy(); } catch(e){} }
+        if (!ctx || typeof Chart === 'undefined') return;
+        if (guardianProgressChartInstance) { try { guardianProgressChartInstance.destroy(); } catch (_) {} }
         guardianProgressChartInstance = new Chart(ctx, {
             type: 'bar',
-            data: { labels: labels.length ? labels : ['বাংলা','আরবি','ইংরেজি','গণিত','বিজ্ঞান'],
-                datasets: [{ label: 'মার্ক', data: values.length ? values : [85,92,78,88,80], backgroundColor: '#fbbf24', borderRadius:8 }]},
-            options: { responsive: true, plugins:{ legend:{labels:{color:'#cbd5e1'}} }, scales:{ y:{beginAtZero:true, max:100, ticks:{color:'#94a3b8'}}, x:{ticks:{color:'#cbd5e1'}} } }
+            data: {
+                labels: labels.length ? labels : ['বাংলা', 'আরবি', 'ইংরেজি', 'গণিত', 'বিজ্ঞান'],
+                datasets: [{ label: 'মার্ক', data: values.length ? values : [85, 92, 78, 88, 80], backgroundColor: '#fbbf24', borderRadius: 8 }]
+            },
+            options: { responsive: true, plugins: { legend: { labels: { color: '#cbd5e1' } } }, scales: { y: { beginAtZero: true, max: 100, ticks: { color: '#94a3b8' } }, x: { ticks: { color: '#cbd5e1' } } } }
         });
     }
 
     function renderOverviewCharts() {
+        if (typeof Chart === 'undefined') return;
         const feeCtx = document.getElementById('adminFeeChart');
         const classCtx = document.getElementById('adminClassChart');
         const students = Object.values(allStudentsCache);
@@ -1984,11 +2865,11 @@
         const due = students.filter(s => s.feeStatus !== 'পরিশোধিত').length;
 
         if (feeCtx) {
-            if (adminFeeChartInstance) { try { adminFeeChartInstance.destroy(); } catch(e){} }
+            if (adminFeeChartInstance) { try { adminFeeChartInstance.destroy(); } catch (_) {} }
             adminFeeChartInstance = new Chart(feeCtx, {
-                type:'doughnut',
-                data:{ labels:['পরিশোধিত','বাকি'], datasets:[{ data:[paid, due], backgroundColor:['#10b981','#ef4444'], borderWidth:0 }]},
-                options:{ plugins:{ legend:{labels:{color:'#cbd5e1'}} } }
+                type: 'doughnut',
+                data: { labels: ['পরিশোধিত', 'বাকি'], datasets: [{ data: [paid, due], backgroundColor: ['#10b981', '#ef4444'], borderWidth: 0 }] },
+                options: { plugins: { legend: { labels: { color: '#cbd5e1' } } } }
             });
         }
         if (classCtx) {
@@ -1997,25 +2878,26 @@
                 const raw = s.className || s.classDetails || '';
                 const m = raw.match(/(?:শ্রেণি|Class)[:]?\s*([^\s|]+)/i);
                 const k = m ? m[1] : (s.className || 'অন্যান্য');
-                classes[k] = (classes[k]||0)+1;
+                classes[k] = (classes[k] || 0) + 1;
             });
             const labels = Object.keys(classes), data = Object.values(classes);
-            if (adminClassChartInstance) { try { adminClassChartInstance.destroy(); } catch(e){} }
+            if (adminClassChartInstance) { try { adminClassChartInstance.destroy(); } catch (_) {} }
             adminClassChartInstance = new Chart(classCtx, {
-                type:'bar',
-                data:{ labels: labels.length?labels:['নেই'], datasets:[{ label:'ছাত্র', data: data.length?data:[0], backgroundColor:'#3b82f6', borderRadius:6 }]},
-                options:{ plugins:{ legend:{display:false} }, scales:{ y:{beginAtZero:true, ticks:{color:'#94a3b8'}}, x:{ticks:{color:'#cbd5e1'}} } }
+                type: 'bar',
+                data: { labels: labels.length ? labels : ['নেই'], datasets: [{ label: 'ছাত্র', data: data.length ? data : [0], backgroundColor: '#3b82f6', borderRadius: 6 }] },
+                options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { color: '#94a3b8' } }, x: { ticks: { color: '#cbd5e1' } } } }
             });
         }
     }
+
     function renderAdminDueList() {
         const c = document.getElementById('adminDueList');
         if (!c) return;
-        const due = Object.entries(allStudentsCache).filter(([k,s]) => +s.dueAmount > 0);
+        const due = Object.entries(allStudentsCache).filter(([, s]) => +s.dueAmount > 0);
         c.innerHTML = '';
         if (!due.length) { c.innerHTML = '<p class="text-slate-400 text-center py-2">কোনো বকেয়া নেই</p>'; return; }
-        due.sort((a,b) => b[1].dueAmount - a[1].dueAmount);
-        due.slice(0, 8).forEach(([k,s]) => {
+        due.sort((a, b) => b[1].dueAmount - a[1].dueAmount);
+        due.slice(0, 8).forEach(([k, s]) => {
             const div = document.createElement('div');
             div.className = 'flex justify-between p-2 bg-red-900/20 border border-red-500/30 rounded-lg';
             div.innerHTML = `<span><b class="text-amber-300">${s.name}</b> (${k})</span><span class="text-red-300 font-bold">${s.dueAmount}৳</span>`;
@@ -2023,6 +2905,7 @@
         });
     }
 
+    // Print & CSV / JSON Export Tools
     function printIdCard() {
         const uid = document.getElementById('gDisplayId')?.innerText || 'Nur1';
         printIdCardFor(uid);
@@ -2033,6 +2916,7 @@
         const cls = document.getElementById('gStudentDetails')?.innerText || '';
         const results = document.getElementById('gResultsContainer')?.innerHTML || '';
         const w = window.open('', '_blank');
+        if (!w) return showToast('পপ-আপ ব্লক করা আছে, অনুগ্রহ করে অনুমতি দিন', 'warning');
         w.document.write(`<html><head><title>Report Card</title>
             <style>body{font-family:'Hind Siliguri',sans-serif;padding:30px;color:#222;}
             h1{color:#047857;border-bottom:3px solid #fbbf24;padding-bottom:8px;text-align:center;}
@@ -2043,42 +2927,45 @@
             <div>${results}</div>
             <div class="footer">____________________<br>প্রধান শিক্ষক</div>
             </body></html>`);
-        w.document.close(); w.focus();
+        w.document.close();
+        w.focus();
         setTimeout(() => w.print(), 400);
     }
 
     function downloadCSV(filename, rows) {
-        const csv = rows.map(r => r.map(v => `"${String(v||'').replace(/"/g,'""')}"`).join(',')).join('\n');
-        const blob = new Blob(['\uFEFF'+csv], { type:'text/csv;charset=utf-8' });
+        const csv = rows.map(r => r.map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
         URL.revokeObjectURL(url); showToast('ডাউনলোড শুরু হয়েছে');
     }
     function exportStudentsCSV() {
-        const rows = [['Serial','ID','Name','Father Name','Mother Name','Blood Group','Class / Roll','Address','Phone','Visibility','Attendance','Fee Status','Due']];
-        Object.entries(allStudentsCache).forEach(([k,s], i) => rows.push([
-            i+1, k, s.name||'', s.fatherName||'', s.motherName||'', s.bloodGroup||'',
-            s.classDetails||'', s.address||'', s.phone||'', s.isPublic?'Public':'Hidden',
-            s.attendance||'', s.feeStatus||'', s.dueAmount||0
+        const rows = [['Serial', 'ID', 'Name', 'Father Name', 'Mother Name', 'Blood Group', 'Class / Roll', 'Address', 'Phone', 'Visibility', 'Attendance', 'Fee Status', 'Due']];
+        Object.entries(allStudentsCache).forEach(([k, s], i) => rows.push([
+            i + 1, k, s.name || '', s.fatherName || '', s.motherName || '', s.bloodGroup || '',
+            s.classDetails || '', s.address || '', s.phone || '', s.isPublic ? 'Public' : 'Hidden',
+            s.attendance || '', s.feeStatus || '', s.dueAmount || 0
         ]));
         downloadCSV('students.csv', rows);
     }
     function exportFeesCSV() {
-        const rows = [['শিক্ষার্থী আইডি','শিক্ষার্থী','মাস','পরিমাণ','মাধ্যম','তারিখ']];
-        Object.entries(allStudentsCache).forEach(([sid,s]) => {
-            if (s.fees) Object.values(s.fees).forEach(f => rows.push([sid, s.name||'', f.month||'', f.amount||'', f.method||'', f.date||'']));
+        const rows = [['শিক্ষার্থী আইডি', 'শিক্ষার্থী', 'মাস', 'পরিমাণ', 'মাধ্যম', 'তারিখ']];
+        Object.entries(allStudentsCache).forEach(([sid, s]) => {
+            if (s.fees) Object.values(s.fees).forEach(f => rows.push([sid, s.name || '', f.month || '', f.amount || '', f.method || '', f.date || '']));
         });
         downloadCSV('fees.csv', rows);
     }
     function exportResultsCSV() {
-        const rows = [['শিক্ষার্থী আইডি','নাম','পরীক্ষা','বিষয়','গ্রেড','তারিখ']];
-        Object.entries(allStudentsCache).forEach(([sid,s]) => {
-            if (s.results) Object.values(s.results).forEach(r => rows.push([sid, s.name||'', r.exam||'', r.subject||'', r.grade||'', r.date||'']));
+        const rows = [['শিক্ষার্থী আইডি', 'নাম', 'পরীক্ষা', 'বিষয়', 'গ্রেড', 'তারিখ']];
+        Object.entries(allStudentsCache).forEach(([sid, s]) => {
+            if (s.results) Object.values(s.results).forEach(r => rows.push([sid, s.name || '', r.exam || '', r.subject || '', r.grade || '', r.date || '']));
         });
         downloadCSV('results.csv', rows);
     }
 
+    // Site Settings & Backup
     function loadSiteSettings() {
+        if (!database) return;
         const map = {
             'settings/hadith/text': 'settingsHadithText',
             'settings/hadith/ref': 'settingsHadithRef',
@@ -2094,10 +2981,11 @@
             database.ref(path).once('value').then(snap => {
                 const el = document.getElementById(id);
                 if (el && snap.val() != null) el.value = snap.val();
-            });
+            }).catch(() => {});
         });
     }
     function saveHadithSettings() {
+        if (!database) return;
         const text = document.getElementById('settingsHadithText').value.trim();
         const ref = document.getElementById('settingsHadithRef').value.trim();
         if (!text) return showToast('হাদিস লিখুন', 'warning');
@@ -2107,6 +2995,7 @@
         });
     }
     function saveNamazSettings() {
+        if (!database) return;
         const obj = {
             fajr: document.getElementById('setNamazFajr').value.trim() || '৫:০০',
             dhuhr: document.getElementById('setNamazDhuhr').value.trim() || '১:০০',
@@ -2116,10 +3005,11 @@
         };
         database.ref('settings/namaz').set(obj).then(() => {
             showToast('নামাজের সময় আপডেট ✅');
-            setupNamazTimes();
+            applyNamazValues(obj);
         });
     }
     function saveHeroSettings() {
+        if (!database) return;
         const title = document.getElementById('settingsHeroTitle').value.trim();
         const subtitle = document.getElementById('settingsHeroSubtitle').value.trim();
         if (!title) return showToast('শিরোনাম দিন', 'warning');
@@ -2128,6 +3018,7 @@
         });
     }
     function backupAllData() {
+        if (!database) return;
         startLoading();
         Promise.all([
             database.ref('students').once('value'),
@@ -2162,6 +3053,7 @@
         }).catch(() => { finishLoading(); showToast('সমস্যা হয়েছে', 'error'); });
     }
 
+    // Tab Controllers
     function switchAdminTab(name) {
         document.querySelectorAll('[data-atab]').forEach(b => b.classList.toggle('active', b.dataset.atab === name));
         document.querySelectorAll('.admin-tab').forEach(el => el.classList.add('hidden'));
@@ -2169,8 +3061,9 @@
         if (t) t.classList.remove('hidden');
         if (name === 'overview') { setTimeout(renderOverviewCharts, 100); setTimeout(renderAdminDueList, 100); }
         if (name === 'posts') { fetchAdminPostsForManagement(); }
-        if (name === 'results') { loadRecentResults(); }
-        if (name === 'fees') { loadRecentFees(); }
+        if (name === 'results') { renderRecentResultsFromCache(); }
+        if (name === 'fees') { renderRecentFeesFromCache(); }
+        if (name === 'complaints') { fetchComplaintsForAdmin(); fetchSignupRequestsForAdmin(); }
         if (name === 'settings') { loadSiteSettings(); }
         startLoading();
         setTimeout(finishLoading, 250);
@@ -2183,4 +3076,5 @@
     }
 </script>
 </body>
-                    </html>
+</html>
+```
