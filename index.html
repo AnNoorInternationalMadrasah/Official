@@ -1342,11 +1342,32 @@
     <div id="aTab_calendar" class="hidden space-y-3 admin-tab">
         <div class="glass-card p-5 rounded-2xl space-y-3">
             <h4 class="font-bold text-sm text-amber-300 border-b border-emerald-700/50 pb-2"><i class="fa-solid fa-calendar-check text-gold-400 mr-1"></i> ক্যালেন্ডার ছুটি ও উপস্থিতি</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                <div><label class="block font-semibold text-slate-200 mb-1">শুরুর তারিখ:</label><input type="date" id="adminCalDate" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">শেষ তারিখ (একদিন হলে একই দিন):</label><input type="date" id="adminCalEndDate" class="w-full p-2 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white"></div>
-                <div><label class="block font-semibold text-slate-200 mb-1">অবস্থা:</label><select id="adminCalStatus" class="w-full p-2.5 bg-emerald-950 border border-emerald-700 rounded-xl text-white"><option value="open">খোলা (সবুজ)</option><option value="holiday">বন্ধ / ছুটি (লাল)</option></select></div>
-                <div class="sm:col-span-3"><button onclick="saveAdminCalendarDate()" class="w-full bg-gradient-to-r from-gold-400 to-amber-500 text-emerald-950 font-bold py-2.5 rounded-xl">সবার ক্যালেন্ডারে একসাথে সেভ করুন</button><p class="text-[10px] text-slate-400 mt-1">এখানে একবার পরিবর্তন করলেই একই ক্যালেন্ডার সব অভিভাবকের কাছে লাইভ আপডেট হবে।</p></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label for="adminCalDate" class="block font-semibold text-slate-200 mb-1">তারিখ নির্বাচন করুন:</label>
+                    <input type="date" id="adminCalDate" onchange="handleAdminCalendarDateChange()" class="w-full p-3 bg-emerald-950/80 border border-emerald-700 rounded-xl text-white">
+                </div>
+                <div>
+                    <label class="block font-semibold text-slate-200 mb-1">দিনের অবস্থা নির্বাচন করুন:</label>
+                    <input type="hidden" id="adminCalStatus" value="">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="adminCalHolidayBtn" aria-pressed="false" onclick="setAdminCalendarStatus('holiday')" class="p-3 rounded-xl border border-red-700 bg-red-950/40 text-red-200 font-bold transition">
+                            <i class="fa-solid fa-circle-xmark mr-1"></i> লাল — ছুটি
+                        </button>
+                        <button type="button" id="adminCalOpenBtn" aria-pressed="false" onclick="setAdminCalendarStatus('open')" class="p-3 rounded-xl border border-emerald-700 bg-emerald-950/40 text-emerald-200 font-bold transition">
+                            <i class="fa-solid fa-circle-check mr-1"></i> সবুজ — খোলা
+                        </button>
+                    </div>
+                </div>
+                <div class="sm:col-span-2 rounded-xl border border-emerald-700/60 bg-emerald-950/50 p-3">
+                    <p id="adminCalendarEditorPreview" class="font-semibold text-center text-slate-200">প্রথমে তারিখ ও রং নির্বাচন করুন।</p>
+                </div>
+                <div class="sm:col-span-2">
+                    <button type="button" onclick="saveAdminCalendarDate()" class="w-full bg-gradient-to-r from-gold-400 to-amber-500 text-emerald-950 font-bold py-3 rounded-xl">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i> সবার ক্যালেন্ডারে সেভ করুন
+                    </button>
+                    <p class="text-[10px] text-slate-400 mt-2 text-center">একবার সেভ করলেই Firebase-এর মাধ্যমে সব অভিভাবকের ক্যালেন্ডারে স্বয়ংক্রিয়ভাবে আপডেট হবে।</p>
+                </div>
             </div>
         </div>
     </div>
@@ -1764,6 +1785,13 @@
         }
         renderDynamicCalendar();
 
+        const adminCalDateEl = document.getElementById('adminCalDate');
+        if (adminCalDateEl) {
+            const today = new Date();
+            adminCalDateEl.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            updateAdminCalendarEditor();
+        }
+
         const addPhotoInput = document.getElementById('addStudentPhotoFile');
         if (addPhotoInput) addPhotoInput.addEventListener('change', async e => {
             const file = e.target.files && e.target.files[0];
@@ -2050,6 +2078,12 @@
         database.ref('calendarStatus').on('value', snap => {
             adminCalendarData = snap.val() || {};
             renderDynamicCalendar();
+            const dateEl = document.getElementById('adminCalDate');
+            const statusEl = document.getElementById('adminCalStatus');
+            if (dateEl && statusEl && !statusEl.value && adminCalendarData[dateEl.value]) {
+                statusEl.value = adminCalendarData[dateEl.value];
+                updateAdminCalendarEditor();
+            }
         });
     }
     function renderDynamicCalendar() {
@@ -2073,19 +2107,81 @@
             grid.appendChild(div);
         }
     }
+    function handleAdminCalendarDateChange() {
+        const dateEl = document.getElementById('adminCalDate');
+        const statusEl = document.getElementById('adminCalStatus');
+        if (!dateEl || !statusEl) return;
+        statusEl.value = adminCalendarData[dateEl.value] || '';
+        updateAdminCalendarEditor();
+    }
+
+    function setAdminCalendarStatus(status) {
+        if (status !== 'open' && status !== 'holiday') return;
+        const statusEl = document.getElementById('adminCalStatus');
+        if (!statusEl) return;
+        statusEl.value = status;
+        updateAdminCalendarEditor();
+    }
+
+    function updateAdminCalendarEditor() {
+        const dateEl = document.getElementById('adminCalDate');
+        const statusEl = document.getElementById('adminCalStatus');
+        const preview = document.getElementById('adminCalendarEditorPreview');
+        const holidayBtn = document.getElementById('adminCalHolidayBtn');
+        const openBtn = document.getElementById('adminCalOpenBtn');
+        if (!dateEl || !statusEl) return;
+
+        const selectedDate = dateEl.value;
+        const status = statusEl.value;
+        const dateText = selectedDate
+            ? new Date(selectedDate + 'T12:00:00').toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' })
+            : 'তারিখ নির্বাচন করা হয়নি';
+
+        if (holidayBtn) {
+            const active = status === 'holiday';
+            holidayBtn.setAttribute('aria-pressed', String(active));
+            holidayBtn.className = active
+                ? 'p-3 rounded-xl border-2 border-red-300 bg-red-600 text-white font-bold shadow-lg ring-2 ring-red-400/40 transition'
+                : 'p-3 rounded-xl border border-red-700 bg-red-950/40 text-red-200 font-bold transition';
+        }
+        if (openBtn) {
+            const active = status === 'open';
+            openBtn.setAttribute('aria-pressed', String(active));
+            openBtn.className = active
+                ? 'p-3 rounded-xl border-2 border-emerald-300 bg-emerald-500 text-white font-bold shadow-lg ring-2 ring-emerald-400/40 transition'
+                : 'p-3 rounded-xl border border-emerald-700 bg-emerald-950/40 text-emerald-200 font-bold transition';
+        }
+        if (preview) {
+            const statusText = status === 'holiday' ? 'লাল — মাদ্রাসা বন্ধ / ছুটি'
+                : status === 'open' ? 'সবুজ — মাদ্রাসা খোলা'
+                : 'এখনো রং নির্বাচন করা হয়নি';
+            preview.textContent = `${dateText} | ${statusText}`;
+        }
+    }
+
     function saveAdminCalendarDate() {
         if (!database || currentUserRole !== 'admin') return showToast('শুধু অ্যাডমিন ক্যালেন্ডার পরিবর্তন করতে পারবেন', 'error');
-        const start = document.getElementById('adminCalDate').value;
-        const end = document.getElementById('adminCalEndDate').value || start;
-        const sv = document.getElementById('adminCalStatus').value;
-        if (!start) return showToast('শুরুর তারিখ নির্বাচন করুন', 'warning');
-        if (end < start) return showToast('শেষ তারিখ শুরুর তারিখের আগে হতে পারবে না', 'warning');
-        const updates = {};
-        for (let d = new Date(start + 'T12:00:00'); d <= new Date(end + 'T12:00:00'); d.setDate(d.getDate() + 1)) {
-            const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-            updates[key] = sv;
+        const date = document.getElementById('adminCalDate')?.value || '';
+        const status = document.getElementById('adminCalStatus')?.value || '';
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return showToast('একটি সঠিক তারিখ নির্বাচন করুন', 'warning');
+        if (status !== 'open' && status !== 'holiday') return showToast('লাল অথবা সবুজ রং নির্বাচন করুন', 'warning');
+
+        const dateCheck = new Date(date + 'T12:00:00');
+        if (Number.isNaN(dateCheck.getTime()) || dateCheck.toISOString().slice(0, 10) !== date) {
+            return showToast('তারিখটি সঠিক নয়', 'warning');
         }
-        database.ref('calendarStatus').update(updates).then(() => showToast('সবার ক্যালেন্ডার একসাথে আপডেট হয়েছে')).catch(() => showToast('ক্যালেন্ডার আপডেট করা যায়নি', 'error'));
+
+        const updates = {};
+        updates[date] = status;
+        database.ref('calendarStatus').update(updates)
+            .then(() => {
+                showToast('ক্যালেন্ডার সবার জন্য আপডেট হয়েছে');
+                updateAdminCalendarEditor();
+            })
+            .catch(err => {
+                console.error('Calendar update failed:', err);
+                showToast('ক্যালেন্ডার আপডেট করা যায়নি', 'error');
+            });
     }
 
     // Students Management & Live Sync
